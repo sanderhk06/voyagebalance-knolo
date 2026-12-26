@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {assessUpperBound} from './sensitivity.mjs';
+const cases=JSON.parse(readFileSync(new URL('../fixtures/network-examples.json',import.meta.url)));
+test('14 kg gap confirmed, minimality certified at 13 kg',()=>{let r=assessUpperBound(cases[2].input,'DB','100');assert.equal(r.decision,'MINIMUM_HYPOTHETICAL_WIDENING');assert.equal(r.minimumExtraKg,'14');assert.equal(r.newUpperKg,'20');assert.equal(r.feasibleAtMinimum.values.find(x=>x.id==='TRANSFER:DB').kg,'20');assert.equal(r.infeasibleImmediatelyBelow.deficitKg,'1');});
+test('bounded search does not claim global impossibility',()=>{let r=assessUpperBound(cases[2].input,'DB','13');assert.equal(r.decision,'NO_FEASIBLE_WIDENING_WITHIN_LIMIT');assert.equal(r.infeasibleAtLimit.deficitKg,'1');});
+test('widening wrong transfer does not hide discrepancy',()=>{let r=assessUpperBound(cases[2].input,'AB','1000');assert.equal(r.decision,'NO_FEASIBLE_WIDENING_WITHIN_LIMIT');assert.equal(r.infeasibleAtLimit.deficitKg,'14');});
+test('already feasible requires no hypothetical change',()=>assert.equal(assessUpperBound(cases[0].input,'AB','10').minimumExtraKg,'0'));
+test('missing evidence cannot be repaired using interval sensitivity',()=>assert.equal(assessUpperBound(cases.find(x=>x.expected==='HOLD').input,'AB','100').decision,'NOT_APPLICABLE'));
+test('conflicting meters cannot be repaired using interval sensitivity',()=>assert.equal(assessUpperBound(cases.find(x=>x.expected==='TRANSFER_MEASUREMENTS_CONFLICT').input,'AB','100').decision,'NOT_APPLICABLE'));
+test('zero limit, bad transfer and invalid search input handled',()=>{assert.equal(assessUpperBound(cases[2].input,'DB','0').decision,'NO_FEASIBLE_WIDENING_WITHIN_LIMIT');assert.equal(assessUpperBound(cases[2].input,'NO','1').decision,'UNKNOWN_TRANSFER');for(let n of ['-1','1.2','1000000000','abc','00',1])assert.equal(assessUpperBound(cases[2].input,'DB',n).decision,'INVALID_SEARCH_LIMIT');});
+test('counterfactual does not mutate any original observation',()=>{let x=structuredClone(cases[2].input);let before=JSON.stringify(x);assessUpperBound(x,'DB','100');assert.equal(JSON.stringify(x),before);});

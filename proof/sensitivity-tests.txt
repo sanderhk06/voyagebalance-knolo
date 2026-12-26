@@ -1,0 +1,10 @@
+test_false_minimality_cut_rejected (__main__.SensitivityTests.test_false_minimality_cut_rejected) ... ok
+test_false_minimum_rejected (__main__.SensitivityTests.test_false_minimum_rejected) ... ok
+test_forged_witness_rejected (__main__.SensitivityTests.test_forged_witness_rejected) ... ok
+test_missing_diagnostic_rejected (__main__.SensitivityTests.test_missing_diagnostic_rejected) ... ok
+test_retained (__main__.SensitivityTests.test_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

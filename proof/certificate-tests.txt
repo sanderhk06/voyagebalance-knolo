@@ -1,0 +1,13 @@
+test_false_local_result_rehash_still_fails (__main__.CertificateTests.test_false_local_result_rehash_still_fails) ... ok
+test_forged_cut_rehash_still_fails (__main__.CertificateTests.test_forged_cut_rehash_still_fails) ... ok
+test_forged_witness_rehash_still_fails (__main__.CertificateTests.test_forged_witness_rehash_still_fails) ... ok
+test_hold_cannot_contain_proof (__main__.CertificateTests.test_hold_cannot_contain_proof) ... ok
+test_meter_conflict_forged (__main__.CertificateTests.test_meter_conflict_forged) ... ok
+test_retained (__main__.CertificateTests.test_retained) ... ok
+test_unmatched_receipt_hash (__main__.CertificateTests.test_unmatched_receipt_hash) ... ok
+test_wrong_input_digest (__main__.CertificateTests.test_wrong_input_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK

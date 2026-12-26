@@ -1,0 +1,32 @@
+{
+  "retainedReceiptsVerified": [
+    "identity",
+    "units",
+    "balance",
+    "evidence",
+    "transfer",
+    "network"
+  ],
+  "negativeCases": [
+    {
+      "mutation": "query-term",
+      "rejected": true
+    },
+    {
+      "mutation": "result-root",
+      "rejected": true
+    },
+    {
+      "mutation": "hit-object-id",
+      "rejected": true
+    },
+    {
+      "mutation": "pack-pin",
+      "rejected": true
+    },
+    {
+      "mutation": "principal",
+      "rejected": true
+    }
+  ]
+}

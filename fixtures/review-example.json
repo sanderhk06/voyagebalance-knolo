@@ -1,0 +1,227 @@
+{
+  "vessel": "DEMO-VESSEL",
+  "start": "2026-01-01T00:00:00Z",
+  "end": "2026-01-02T00:00:00Z",
+  "complete": true,
+  "tankIds": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "transferIds": [
+    "AB",
+    "CD",
+    "DB"
+  ],
+  "tanks": [
+    {
+      "tank": "A",
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [],
+      "rows": [
+        {
+          "id": "A-O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 1000,
+          "bound": 0,
+          "unit": "kg",
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "status": "accepted"
+        },
+        {
+          "id": "A-Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 900,
+          "bound": 0,
+          "unit": "kg",
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "tank": "B",
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [],
+      "rows": [
+        {
+          "id": "B-O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 1000,
+          "bound": 0,
+          "unit": "kg",
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "status": "accepted"
+        },
+        {
+          "id": "B-Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 1120,
+          "bound": 0,
+          "unit": "kg",
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "tank": "C",
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [],
+      "rows": [
+        {
+          "id": "C-O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 1000,
+          "bound": 0,
+          "unit": "kg",
+          "tank": "C",
+          "vessel": "DEMO-VESSEL",
+          "status": "accepted"
+        },
+        {
+          "id": "C-Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 880,
+          "bound": 0,
+          "unit": "kg",
+          "tank": "C",
+          "vessel": "DEMO-VESSEL",
+          "status": "accepted"
+        }
+      ]
+    },
+    {
+      "tank": "D",
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [],
+      "rows": [
+        {
+          "id": "D-O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 1000,
+          "bound": 0,
+          "unit": "kg",
+          "tank": "D",
+          "vessel": "DEMO-VESSEL",
+          "status": "accepted"
+        },
+        {
+          "id": "D-Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 1100,
+          "bound": 0,
+          "unit": "kg",
+          "tank": "D",
+          "vessel": "DEMO-VESSEL",
+          "status": "accepted"
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "id": "AB",
+      "from": "A",
+      "to": "B",
+      "time": "2026-01-01T12:00:00Z",
+      "send": {
+        "id": "AB-SEND",
+        "transferId": "AB",
+        "tank": "A",
+        "time": "2026-01-01T12:00:00Z",
+        "amount": 110,
+        "bound": 20,
+        "unit": "kg",
+        "status": "accepted"
+      },
+      "receive": {
+        "id": "AB-RECV",
+        "transferId": "AB",
+        "tank": "B",
+        "time": "2026-01-01T12:00:00Z",
+        "amount": 110,
+        "bound": 20,
+        "unit": "kg",
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "CD",
+      "from": "C",
+      "to": "D",
+      "time": "2026-01-01T12:00:00Z",
+      "send": {
+        "id": "CD-SEND",
+        "transferId": "CD",
+        "tank": "C",
+        "time": "2026-01-01T12:00:00Z",
+        "amount": 110,
+        "bound": 20,
+        "unit": "kg",
+        "status": "accepted"
+      },
+      "receive": {
+        "id": "CD-RECV",
+        "transferId": "CD",
+        "tank": "D",
+        "time": "2026-01-01T12:00:00Z",
+        "amount": 110,
+        "bound": 20,
+        "unit": "kg",
+        "status": "accepted"
+      }
+    },
+    {
+      "id": "DB",
+      "from": "D",
+      "to": "B",
+      "time": "2026-01-01T12:00:00Z",
+      "send": {
+        "id": "DB-SEND",
+        "transferId": "DB",
+        "tank": "D",
+        "time": "2026-01-01T12:00:00Z",
+        "amount": 3,
+        "bound": 3,
+        "unit": "kg",
+        "status": "accepted"
+      },
+      "receive": {
+        "id": "DB-RECV",
+        "transferId": "DB",
+        "tank": "B",
+        "time": "2026-01-01T12:00:00Z",
+        "amount": 3,
+        "bound": 3,
+        "unit": "kg",
+        "status": "accepted"
+      }
+    }
+  ]
+}

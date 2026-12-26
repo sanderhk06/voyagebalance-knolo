@@ -1,0 +1,1 @@
+Browser: 32 fixture results match CLI, slider decisions 19/20/21, sensitivity 14kg and bounded failure, original result unchanged, invalid JSON, edits, reset, result download, mobile layout, no page errors or network requests.

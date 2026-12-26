@@ -1,0 +1,33 @@
+name: Reproduce VoyageBalance
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-preview.mjs
+      - run: node scripts/verify-manifest.mjs
+      - run: npm test
+      - run: npm run verify
+      - run: npm run test:receipts
+      - run: python -B scripts/check_certificate.py
+      - run: python -B scripts/test_certificate.py -v
+      - run: python -B scripts/check_sensitivity.py
+      - run: python -B scripts/test_sensitivity.py -v
+      - run: python -B scripts/test_custom.py -v

@@ -1,0 +1,1425 @@
+{
+  "pin": {
+    "sha256": "4d21d0dc4aee0b61ace465b23bf127903eee831b16ed441789b11d276cc5bf79",
+    "stateRoot": "sha256-bc00981fa1f877c05e55d0588bf6e2c473db4f3c2139740af222377f366c2e68"
+  },
+  "retrieved": [
+    {
+      "rule": "VB-IDENTITY-01",
+      "objectId": "sha256-2a6b4636464b0ec06a513d033de65740c93c82e16b03cdb2a895118f99c800b7",
+      "receipt": "qr_4a7215ee85e84047bebff197",
+      "verified": true,
+      "ruleText": "For an offline illustrative fuel ledger, require one vessel label, one tank label, a UTC half-open interval [start,end), one opening inventory at start and one closing inventory at end. Movement timestamps must fall inside that interval. Unique nonempty record IDs apply across all records; duplicate IDs are a HOLD even if the quantities agree. Do not silently deduplicate or extrapolate outside the period. Missing or contradictory identity, status, or time evidence requires HOLD."
+    },
+    {
+      "rule": "VB-UNITS-02",
+      "objectId": "sha256-77e377fdd769b9bc61b0217ad10f13c9f86cc2dcff565fdfb9bb4fa6abccee9a",
+      "receipt": "qr_e8a7fbb3c3e34bdf8a7a59b2",
+      "verified": true,
+      "ruleText": "Normalize quantities and uncertainty bounds to kilograms using exact integer arithmetic: kg amounts are themselves; metric tonnes multiply by 1000. Require explicitly stated mass units, nonnegative integer values and bounds, and a bound no larger than the amount. Volume readings require separately reviewed density and measurement basis; this example deliberately does not convert litres. Any unsupported or missing unit or uncertainty requires HOLD, never infer a density."
+    },
+    {
+      "rule": "VB-BALANCE-03",
+      "objectId": "sha256-da96b138785ec9bfa15a80014a5d3865e080387e7550a47459824e177cbe0d85",
+      "receipt": "qr_f177ed3992dd42cb86463dbb",
+      "verified": true,
+      "ruleText": "After completeness, identity and units pass, compute residual R = opening + received - consumed - closing. Sum the four categories' absolute uncertainty bounds into U; rounding is not needed with integer kilograms. The possible residual lies within [R-U,R+U]. If zero falls inside this closed interval, including exactly at an endpoint, label CONSISTENT_WITH_BOUNDS; otherwise DISCREPANCY. Neither label proves actual inventory, accuracy, negligence, or compliance. Do not average or cancel bounds without justified dependence information."
+    },
+    {
+      "rule": "VB-EVIDENCE-04",
+      "objectId": "sha256-a269867786f387d58d4b019da24972cd90e91a9099bd5488f417751354fe6a28",
+      "receipt": "qr_9a88ae9c67424e619c5c63e1",
+      "verified": true,
+      "ruleText": "Require explicit complete=true and an exact set of declared movement IDs before doing arithmetic. Missing, extra, repeated, or invalid rows yield HOLD, even when totals reconcile. A pinned Knowledge Image plus a verified query receipt establishes which rule text was retrieved, not the truth of inventory values or arithmetic. Report the rule IDs and numerical residual, interval and decision; for HOLD report reasons without a misleading computed residual. This is a synthetic teaching and data-review example, not a vessel operation, compliance, or safety decision."
+    },
+    {
+      "rule": "VB-TRANSFER-05",
+      "objectId": "sha256-917ed1f063120ee674062aca63423ded2b61a27e01991c58d31c476db67e006d",
+      "receipt": "qr_43f24fd6526a40a48defc1bf",
+      "verified": true,
+      "ruleText": "An internal transfer has one ID, one time within the review period, distinct sending and receiving tanks, and one independently identified accepted observation from each side. Apply the mass-unit rule to both observations. Intersect their closed uncertainty intervals; if they do not overlap, label TRANSFER_MEASUREMENTS_CONFLICT and stop network computation. A missing, duplicate, undeclared or contradictory record yields HOLD. Every transfer must use one common feasible amount in both tanks: never select an independent quantity per tank."
+    },
+    {
+      "rule": "VB-NETWORK-06",
+      "objectId": "sha256-8a90c65f13dc55db9309f4ea023cf0d7439d0157b0c9096e4ef9a8f400128849",
+      "receipt": "qr_cde53797ab404042a249f050",
+      "verified": true,
+      "ruleText": "For each tank, derive interval [L,U] for the external residual from opening, external receipts, consumption and closing; internal transfers are excluded from those external rows. A single transfer amount must belong to its paired observation intersection. The same amount leaves its source and enters its destination. Find one integer-kilogram assignment with outgoing minus incoming within [L,U] at every tank simultaneously. Use bounded circulation or an equivalent exact solver; if no assignment exists, report NETWORK_DISCREPANCY even if isolated tank checks pass. A feasible witness establishes consistency with the declared bounds, not actual measurements. Report all declared limits, matched transfer bounds, feasible assignment or unmet-flow certificate, and evidence limitations."
+    }
+  ],
+  "examples": [
+    {
+      "name": "common-transfer-feasible",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-100",
+            "-100"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "80",
+            "120"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "120"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-20",
+            "10"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-10",
+            "20"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "100",
+            "boundsKg": [
+              "100",
+              "100"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "-100",
+            "boundsKg": [
+              "-100",
+              "-100"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "100",
+            "boundsKg": [
+              "90",
+              "120"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "each-tank-passes-jointly-incompatible",
+      "decision": "NETWORK_DISCREPANCY",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-120",
+            "-120"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "70",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "150"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "infeasible-cut",
+        "requiredKg": "30",
+        "deliveredKg": "10",
+        "deficitKg": "20",
+        "cutCapacityKg": "10",
+        "reachableVertices": [
+          "OUTSIDE"
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "zero-total-residual-but-bottleneck",
+      "decision": "NETWORK_DISCREPANCY",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-120",
+            "-120"
+          ]
+        },
+        {
+          "tank": "C",
+          "externalResidualKg": [
+            "120",
+            "120"
+          ]
+        },
+        {
+          "tank": "D",
+          "externalResidualKg": [
+            "-100",
+            "-100"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "90",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "sendingKg": [
+            "90",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        },
+        {
+          "id": "DB",
+          "from": "D",
+          "to": "B",
+          "sendingKg": [
+            "0",
+            "6"
+          ],
+          "receivingKg": [
+            "0",
+            "6"
+          ],
+          "commonKg": [
+            "0",
+            "6"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-30",
+            "16"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "C",
+          "possibleResidualKg": [
+            "-10",
+            "30"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "D",
+          "possibleResidualKg": [
+            "-16",
+            "30"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "infeasible-cut",
+        "requiredKg": "40",
+        "deliveredKg": "26",
+        "deficitKg": "14",
+        "cutCapacityKg": "26",
+        "reachableVertices": [
+          "C",
+          "D"
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "bottleneck-repaired",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-120",
+            "-120"
+          ]
+        },
+        {
+          "tank": "C",
+          "externalResidualKg": [
+            "120",
+            "120"
+          ]
+        },
+        {
+          "tank": "D",
+          "externalResidualKg": [
+            "-100",
+            "-100"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "90",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "sendingKg": [
+            "90",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        },
+        {
+          "id": "DB",
+          "from": "D",
+          "to": "B",
+          "sendingKg": [
+            "20",
+            "20"
+          ],
+          "receivingKg": [
+            "20",
+            "20"
+          ],
+          "commonKg": [
+            "20",
+            "20"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-10",
+            "30"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "C",
+          "possibleResidualKg": [
+            "-10",
+            "30"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "D",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "100",
+            "boundsKg": [
+              "100",
+              "100"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "-120",
+            "boundsKg": [
+              "-120",
+              "-120"
+            ]
+          },
+          {
+            "id": "EXTERNAL:C",
+            "from": "OUTSIDE",
+            "to": "C",
+            "kg": "120",
+            "boundsKg": [
+              "120",
+              "120"
+            ]
+          },
+          {
+            "id": "EXTERNAL:D",
+            "from": "OUTSIDE",
+            "to": "D",
+            "kg": "-100",
+            "boundsKg": [
+              "-100",
+              "-100"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "100",
+            "boundsKg": [
+              "90",
+              "130"
+            ]
+          },
+          {
+            "id": "TRANSFER:CD",
+            "from": "C",
+            "to": "D",
+            "kg": "120",
+            "boundsKg": [
+              "90",
+              "130"
+            ]
+          },
+          {
+            "id": "TRANSFER:DB",
+            "from": "D",
+            "to": "B",
+            "kg": "20",
+            "boundsKg": [
+              "20",
+              "20"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "cycle-feasible",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "tank": "C",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "9",
+            "11"
+          ],
+          "receivingKg": [
+            "9",
+            "11"
+          ],
+          "commonKg": [
+            "9",
+            "11"
+          ]
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C",
+          "sendingKg": [
+            "9",
+            "11"
+          ],
+          "receivingKg": [
+            "9",
+            "11"
+          ],
+          "commonKg": [
+            "9",
+            "11"
+          ]
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A",
+          "sendingKg": [
+            "9",
+            "11"
+          ],
+          "receivingKg": [
+            "9",
+            "11"
+          ],
+          "commonKg": [
+            "9",
+            "11"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-2",
+            "2"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-2",
+            "2"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "C",
+          "possibleResidualKg": [
+            "-2",
+            "2"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "id": "EXTERNAL:C",
+            "from": "OUTSIDE",
+            "to": "C",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "9",
+            "boundsKg": [
+              "9",
+              "11"
+            ]
+          },
+          {
+            "id": "TRANSFER:BC",
+            "from": "B",
+            "to": "C",
+            "kg": "9",
+            "boundsKg": [
+              "9",
+              "11"
+            ]
+          },
+          {
+            "id": "TRANSFER:CA",
+            "from": "C",
+            "to": "A",
+            "kg": "9",
+            "boundsKg": [
+              "9",
+              "11"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "no-transfers-each-zero",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "transfers": [],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "0",
+            "0"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "0",
+            "0"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "negative-external-net",
+      "decision": "NETWORK_DISCREPANCY",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "-1",
+            "-1"
+          ]
+        }
+      ],
+      "transfers": [],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-1",
+            "-1"
+          ],
+          "locallyConsistent": false
+        }
+      ],
+      "proof": {
+        "kind": "infeasible-cut",
+        "requiredKg": "1",
+        "deliveredKg": "0",
+        "deficitKg": "1",
+        "cutCapacityKg": "0",
+        "reachableVertices": [
+          "OUTSIDE"
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "interval-endpoint-feasible",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "90",
+            "90"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-90",
+            "-90"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "90",
+            "110"
+          ],
+          "receivingKg": [
+            "90",
+            "90"
+          ],
+          "commonKg": [
+            "90",
+            "90"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "0",
+            "0"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "0",
+            "0"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "90",
+            "boundsKg": [
+              "90",
+              "90"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "-90",
+            "boundsKg": [
+              "-90",
+              "-90"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "90",
+            "boundsKg": [
+              "90",
+              "90"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "uncertainty-allows-common-value",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "90",
+            "110"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-130",
+            "-110"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "110",
+            "110"
+          ],
+          "receivingKg": [
+            "110",
+            "110"
+          ],
+          "commonKg": [
+            "110",
+            "110"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-20",
+            "0"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-20",
+            "0"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "110",
+            "boundsKg": [
+              "90",
+              "110"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "-110",
+            "boundsKg": [
+              "-130",
+              "-110"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "110",
+            "boundsKg": [
+              "110",
+              "110"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "paired-meter-conflict",
+      "decision": "TRANSFER_MEASUREMENTS_CONFLICT",
+      "conflicts": [
+        {
+          "transferId": "AB",
+          "sendingKg": [
+            "99",
+            "101"
+          ],
+          "receivingKg": [
+            "119",
+            "121"
+          ]
+        }
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "unknown-tank",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_ENDPOINT_OR_TIME",
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "duplicate-transfer",
+      "decision": "HOLD",
+      "reasons": [
+        "DUPLICATE_OR_INVALID_TRANSFER_ID"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "missing-transfer",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_MANIFEST_MISMATCH"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "missing-transfer-observation",
+      "decision": "HOLD",
+      "reasons": [
+        "MISSING_TRANSFER_OBSERVATION"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "external-row-used-as-transfer-observation",
+      "decision": "HOLD",
+      "reasons": [
+        "DUPLICATE_OR_INVALID_OBSERVATION_ID"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "sending-and-receiving-same-observation",
+      "decision": "HOLD",
+      "reasons": [
+        "DUPLICATE_OR_INVALID_OBSERVATION_ID"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "wrong-transfer-account",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "cross-tank-observation",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "unsupported-litres",
+      "decision": "HOLD",
+      "reasons": [
+        "UNSUPPORTED_TRANSFER_MASS_OR_BOUND"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "transfer-at-end-excluded",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_ENDPOINT_OR_TIME",
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "invalid-date",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_ENDPOINT_OR_TIME",
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "negative-bound",
+      "decision": "HOLD",
+      "reasons": [
+        "UNSUPPORTED_TRANSFER_MASS_OR_BOUND"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "tank-interval-mismatch",
+      "decision": "HOLD",
+      "reasons": [
+        "TANK_PERIOD_OR_VESSEL"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "tank-missing-closing",
+      "decision": "HOLD",
+      "reasons": [
+        "A:INVENTORY_BOUNDARY_COUNT"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "tank-completeness-false",
+      "decision": "HOLD",
+      "reasons": [
+        "A:INCOMPLETE_MOVEMENT_MANIFEST"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "global-completeness-false",
+      "decision": "HOLD",
+      "reasons": [
+        "INCOMPLETE_MANIFEST"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "duplicate-manifest-id",
+      "decision": "HOLD",
+      "reasons": [
+        "INCOMPLETE_MANIFEST"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "duplicate-tank-id",
+      "decision": "HOLD",
+      "reasons": [
+        "DUPLICATE_OR_INVALID_TANK"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "extra-tank",
+      "decision": "HOLD",
+      "reasons": [
+        "TANK_MANIFEST_MISMATCH"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "negative-qty",
+      "decision": "HOLD",
+      "reasons": [
+        "A:UNSUPPORTED_MASS_OR_BOUND"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "pending-status",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "self-transfer",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_ENDPOINT_OR_TIME",
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    }
+  ],
+  "tamperedImageRejected": true,
+  "tamperedReceiptRejected": true
+}

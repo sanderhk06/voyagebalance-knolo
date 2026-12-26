@@ -1,0 +1,94 @@
+
+> voyage-balance-proof@0.2.0 test
+> node --test scripts/network.test.mjs scripts/stress.test.mjs scripts/sensitivity.test.mjs scripts/rule-coverage.test.mjs
+
+Oracle cases: feasible=890, infeasible=5110
+Exhaustive cases: feasible=9100, infeasible=12852
+✔ common-transfer-feasible (2.956706ms)
+✔ each-tank-passes-jointly-incompatible (0.33583ms)
+✔ zero-total-residual-but-bottleneck (0.57056ms)
+✔ bottleneck-repaired (0.52321ms)
+✔ cycle-feasible (0.419965ms)
+✔ no-transfers-each-zero (0.243123ms)
+✔ negative-external-net (0.245355ms)
+✔ interval-endpoint-feasible (0.324924ms)
+✔ uncertainty-allows-common-value (0.403481ms)
+✔ paired-meter-conflict (3.60424ms)
+✔ unknown-tank (0.361779ms)
+✔ duplicate-transfer (0.133499ms)
+✔ missing-transfer (0.087561ms)
+✔ missing-transfer-observation (0.085608ms)
+✔ external-row-used-as-transfer-observation (0.089123ms)
+✔ sending-and-receiving-same-observation (0.086158ms)
+✔ wrong-transfer-account (0.113389ms)
+✔ cross-tank-observation (0.088702ms)
+✔ unsupported-litres (0.089153ms)
+✔ transfer-at-end-excluded (0.077265ms)
+✔ invalid-date (0.14094ms)
+✔ negative-bound (0.10729ms)
+✔ tank-interval-mismatch (0.096754ms)
+✔ tank-missing-closing (0.133179ms)
+✔ tank-completeness-false (0.098607ms)
+✔ global-completeness-false (0.095473ms)
+✔ duplicate-manifest-id (0.088853ms)
+✔ duplicate-tank-id (0.101311ms)
+✔ extra-tank (0.084666ms)
+✔ negative-qty (0.080821ms)
+✔ pending-status (0.104866ms)
+✔ self-transfer (0.120089ms)
+✔ ledger within-bound (0.115753ms)
+✔ ledger discrepancy (0.05332ms)
+✔ ledger exact-bound (0.048923ms)
+✔ ledger duplicate-receipt (1.804008ms)
+✔ ledger missing-movement (0.029954ms)
+✔ ledger litres-without-density-review (0.023304ms)
+✔ ledger wrong-tank (0.016685ms)
+✔ ledger end-exclusive (0.016185ms)
+✔ ledger incomplete (0.03372ms)
+✔ ledger closing-exact-tonnes (0.02045ms)
+✔ ledger invalid-calendar (0.021392ms)
+✔ ledger negative-bound (0.017276ms)
+✔ ledger unaccepted-row (0.015903ms)
+✔ ledger undeclared-movement (0.017816ms)
+✔ ledger negative-residual-discrepancy (0.016454ms)
+✔ both local tests pass yet network fails (0.115061ms)
+✔ bottleneck with balanced aggregate is still impossible (0.101011ms)
+✔ valid case has exact common assignment (0.113169ms)
+✔ large integer conversion and signed lower bound (0.065808ms)
+✔ invalid input fails closed (0.017456ms)
+✔ 6000 fixed-seed small networks against brute-force oracle (90.212393ms)
+✔ exhaustive 21,952 interval triples on one-transfer network (91.88562ms)
+VB-IDENTITY-01: 8 explicit requirement checks, linked retained rule receipt
+VB-UNITS-02: 6 explicit requirement checks, linked retained rule receipt
+VB-BALANCE-03: 4 explicit requirement checks, linked retained rule receipt
+VB-EVIDENCE-04: 8 explicit requirement checks, linked retained rule receipt
+VB-TRANSFER-05: 13 explicit requirement checks, linked retained rule receipt
+VB-NETWORK-06: 6 explicit requirement checks, linked retained rule receipt
+✔ policy coverage VB-IDENTITY-01 (3.760994ms)
+✔ policy coverage VB-UNITS-02 (0.79862ms)
+✔ policy coverage VB-BALANCE-03 (3.842946ms)
+✔ policy coverage VB-EVIDENCE-04 (0.472674ms)
+✔ policy coverage VB-TRANSFER-05 (1.51661ms)
+✔ policy coverage VB-NETWORK-06 (1.329331ms)
+✔ 14 kg gap confirmed, minimality certified at 13 kg (4.06808ms)
+✔ bounded search does not claim global impossibility (0.792991ms)
+✔ widening wrong transfer does not hide discrepancy (0.633704ms)
+✔ already feasible requires no hypothetical change (1.112237ms)
+✔ missing evidence cannot be repaired using interval sensitivity (0.286617ms)
+✔ conflicting meters cannot be repaired using interval sensitivity (0.181962ms)
+✔ zero limit, bad transfer and invalid search input handled (1.742216ms)
+✔ counterfactual does not mutate any original observation (1.46351ms)
+✔ metamorphic: row/manifest/tank/transfer order does not change disposition (9.219717ms)
+✔ metamorphic: adding equal nonnegative inventory mass preserves outcome, interval (4.650669ms)
+✔ metamorphic: all quantities and bounds scaled by 1000 preserve feasible/discrepancy decision (0.834333ms)
+✔ 100 tanks and 1000 internal transfers: shared circulation has independently constructed valid solution (23.615214ms)
+✔ 1000 bounded edges in chain: exactly one feasible shared flow (2.491562ms)
+✔ oversized graph rejects instead of silently truncating (0.518452ms)
+ℹ tests 74
+ℹ suites 0
+ℹ pass 74
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.385712

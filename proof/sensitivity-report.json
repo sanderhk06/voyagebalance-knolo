@@ -1,0 +1,211 @@
+{
+  "schema": "voyagebalance-sensitivity-v1",
+  "fixtureSha256": "ce04a0845a84589d4d678df6d1550613d172738d7c36ebf395b308f81a4039c8",
+  "results": [
+    {
+      "caseIndex": 2,
+      "transferId": "DB",
+      "maxExtraKg": "100",
+      "result": {
+        "transferId": "DB",
+        "originalUpperKg": "6",
+        "originalLowerKg": "0",
+        "maxExtraKg": "100",
+        "baseDecision": "NETWORK_DISCREPANCY",
+        "scope": "Counterfactual bound sensitivity for synthetic examples, not corrected evidence, an operating instruction, or a recommendation to change records.",
+        "decision": "MINIMUM_HYPOTHETICAL_WIDENING",
+        "minimumExtraKg": "14",
+        "newUpperKg": "20",
+        "feasibleAtMinimum": {
+          "kind": "feasible-assignment",
+          "values": [
+            {
+              "id": "EXTERNAL:A",
+              "from": "OUTSIDE",
+              "to": "A",
+              "kg": "100",
+              "boundsKg": [
+                "100",
+                "100"
+              ]
+            },
+            {
+              "id": "EXTERNAL:B",
+              "from": "OUTSIDE",
+              "to": "B",
+              "kg": "-120",
+              "boundsKg": [
+                "-120",
+                "-120"
+              ]
+            },
+            {
+              "id": "EXTERNAL:C",
+              "from": "OUTSIDE",
+              "to": "C",
+              "kg": "120",
+              "boundsKg": [
+                "120",
+                "120"
+              ]
+            },
+            {
+              "id": "EXTERNAL:D",
+              "from": "OUTSIDE",
+              "to": "D",
+              "kg": "-100",
+              "boundsKg": [
+                "-100",
+                "-100"
+              ]
+            },
+            {
+              "id": "TRANSFER:AB",
+              "from": "A",
+              "to": "B",
+              "kg": "100",
+              "boundsKg": [
+                "90",
+                "130"
+              ]
+            },
+            {
+              "id": "TRANSFER:CD",
+              "from": "C",
+              "to": "D",
+              "kg": "120",
+              "boundsKg": [
+                "90",
+                "130"
+              ]
+            },
+            {
+              "id": "TRANSFER:DB",
+              "from": "D",
+              "to": "B",
+              "kg": "20",
+              "boundsKg": [
+                "0",
+                "20"
+              ]
+            }
+          ]
+        },
+        "infeasibleImmediatelyBelow": {
+          "kind": "infeasible-cut",
+          "requiredKg": "40",
+          "deliveredKg": "39",
+          "deficitKg": "1",
+          "cutCapacityKg": "39",
+          "reachableVertices": [
+            "C",
+            "D"
+          ]
+        }
+      }
+    },
+    {
+      "caseIndex": 2,
+      "transferId": "DB",
+      "maxExtraKg": "13",
+      "result": {
+        "transferId": "DB",
+        "originalUpperKg": "6",
+        "originalLowerKg": "0",
+        "maxExtraKg": "13",
+        "baseDecision": "NETWORK_DISCREPANCY",
+        "scope": "Counterfactual bound sensitivity for synthetic examples, not corrected evidence, an operating instruction, or a recommendation to change records.",
+        "decision": "NO_FEASIBLE_WIDENING_WITHIN_LIMIT",
+        "testedUpperKg": "19",
+        "infeasibleAtLimit": {
+          "kind": "infeasible-cut",
+          "requiredKg": "40",
+          "deliveredKg": "39",
+          "deficitKg": "1",
+          "cutCapacityKg": "39",
+          "reachableVertices": [
+            "C",
+            "D"
+          ]
+        }
+      }
+    },
+    {
+      "caseIndex": 2,
+      "transferId": "AB",
+      "maxExtraKg": "1000",
+      "result": {
+        "transferId": "AB",
+        "originalUpperKg": "130",
+        "originalLowerKg": "90",
+        "maxExtraKg": "1000",
+        "baseDecision": "NETWORK_DISCREPANCY",
+        "scope": "Counterfactual bound sensitivity for synthetic examples, not corrected evidence, an operating instruction, or a recommendation to change records.",
+        "decision": "NO_FEASIBLE_WIDENING_WITHIN_LIMIT",
+        "testedUpperKg": "1130",
+        "infeasibleAtLimit": {
+          "kind": "infeasible-cut",
+          "requiredKg": "40",
+          "deliveredKg": "26",
+          "deficitKg": "14",
+          "cutCapacityKg": "26",
+          "reachableVertices": [
+            "C",
+            "D"
+          ]
+        }
+      }
+    },
+    {
+      "caseIndex": 0,
+      "transferId": "AB",
+      "maxExtraKg": "100",
+      "result": {
+        "transferId": "AB",
+        "originalUpperKg": "120",
+        "originalLowerKg": "90",
+        "maxExtraKg": "100",
+        "baseDecision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+        "scope": "Counterfactual bound sensitivity for synthetic examples, not corrected evidence, an operating instruction, or a recommendation to change records.",
+        "decision": "ALREADY_CONSISTENT",
+        "minimumExtraKg": "0",
+        "newUpperKg": "120",
+        "feasibleAtMinimum": {
+          "kind": "feasible-assignment",
+          "values": [
+            {
+              "id": "EXTERNAL:A",
+              "from": "OUTSIDE",
+              "to": "A",
+              "kg": "100",
+              "boundsKg": [
+                "100",
+                "100"
+              ]
+            },
+            {
+              "id": "EXTERNAL:B",
+              "from": "OUTSIDE",
+              "to": "B",
+              "kg": "-100",
+              "boundsKg": [
+                "-100",
+                "-100"
+              ]
+            },
+            {
+              "id": "TRANSFER:AB",
+              "from": "A",
+              "to": "B",
+              "kg": "100",
+              "boundsKg": [
+                "90",
+                "120"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

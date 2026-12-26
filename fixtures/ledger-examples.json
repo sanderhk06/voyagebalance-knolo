@@ -1,0 +1,916 @@
+[
+  {
+    "name": "within-bound",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "CONSISTENT_WITH_BOUNDS"
+  },
+  {
+    "name": "discrepancy",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11800,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "DISCREPANCY"
+  },
+  {
+    "name": "exact-bound",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11920,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "CONSISTENT_WITH_BOUNDS"
+  },
+  {
+    "name": "duplicate-receipt",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "missing-movement",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "litres-without-density-review",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "L",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "wrong-tank",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "OTHER",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "end-exclusive",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "incomplete",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": false,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "closing-exact-tonnes",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 12,
+          "bound": 0,
+          "unit": "t",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "CONSISTENT_WITH_BOUNDS"
+  },
+  {
+    "name": "invalid-calendar",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-02-31T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "negative-bound",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": -1,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "unaccepted-row",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "pending"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "undeclared-movement",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 11970,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "HOLD"
+  },
+  {
+    "name": "negative-residual-discrepancy",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "tank": "DEMO-TANK",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "movementIds": [
+        "R1",
+        "C1"
+      ],
+      "rows": [
+        {
+          "id": "O",
+          "kind": "opening",
+          "time": "2026-01-01T00:00:00Z",
+          "amount": 10000,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "R1",
+          "kind": "received",
+          "time": "2026-01-01T08:00:00Z",
+          "amount": 5000,
+          "bound": 10,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "C1",
+          "kind": "consumed",
+          "time": "2026-01-01T13:00:00Z",
+          "amount": 3000,
+          "bound": 30,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        },
+        {
+          "id": "Z",
+          "kind": "closing",
+          "time": "2026-01-02T00:00:00Z",
+          "amount": 12200,
+          "bound": 20,
+          "unit": "kg",
+          "vessel": "DEMO-VESSEL",
+          "tank": "DEMO-TANK",
+          "status": "accepted"
+        }
+      ]
+    },
+    "expected": "DISCREPANCY"
+  }
+]

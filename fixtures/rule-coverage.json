@@ -1,0 +1,59 @@
+{
+  "VB-IDENTITY-01": [
+    {"collection":"ledger","case":"duplicate-receipt","reason":"DUPLICATE_OR_INVALID_ROW_ID"},
+    {"collection":"ledger","case":"wrong-tank","reason":"ROW_IDENTITY_OR_STATUS"},
+    {"collection":"ledger","case":"end-exclusive","reason":"MOVEMENT_OUTSIDE_PERIOD"},
+    {"collection":"ledger","case":"invalid-calendar","reason":"INVALID_TIMESTAMP"},
+    {"collection":"ledger","case":"unaccepted-row","reason":"ROW_IDENTITY_OR_STATUS"},
+    {"collection":"network","case":"tank-interval-mismatch","reason":"TANK_PERIOD_OR_VESSEL"},
+    {"collection":"network","case":"tank-missing-closing","reason":"A:INVENTORY_BOUNDARY_COUNT"},
+    {"collection":"network","case":"duplicate-tank-id","reason":"DUPLICATE_OR_INVALID_TANK"}
+  ],
+  "VB-UNITS-02": [
+    {"collection":"ledger","case":"litres-without-density-review","reason":"UNSUPPORTED_MASS_OR_BOUND"},
+    {"collection":"ledger","case":"negative-bound","reason":"UNSUPPORTED_MASS_OR_BOUND"},
+    {"collection":"ledger","case":"closing-exact-tonnes","decision":"CONSISTENT_WITH_BOUNDS","residualKg":"0"},
+    {"collection":"network","case":"unsupported-litres","reason":"UNSUPPORTED_TRANSFER_MASS_OR_BOUND"},
+    {"collection":"network","case":"negative-bound","reason":"UNSUPPORTED_TRANSFER_MASS_OR_BOUND"},
+    {"collection":"network","case":"negative-qty","reason":"A:UNSUPPORTED_MASS_OR_BOUND"}
+  ],
+  "VB-BALANCE-03": [
+    {"collection":"ledger","case":"within-bound","decision":"CONSISTENT_WITH_BOUNDS","residualKg":"30","possibleResidualKg":["-50","110"]},
+    {"collection":"ledger","case":"exact-bound","decision":"CONSISTENT_WITH_BOUNDS","residualKg":"80","possibleResidualKg":["0","160"]},
+    {"collection":"ledger","case":"discrepancy","decision":"DISCREPANCY","residualKg":"200","possibleResidualKg":["120","280"]},
+    {"collection":"ledger","case":"negative-residual-discrepancy","decision":"DISCREPANCY","residualKg":"-200","possibleResidualKg":["-280","-120"]}
+  ],
+  "VB-EVIDENCE-04": [
+    {"collection":"ledger","case":"missing-movement","reason":"MOVEMENT_MANIFEST_MISMATCH"},
+    {"collection":"ledger","case":"incomplete","reason":"INCOMPLETE_MOVEMENT_MANIFEST"},
+    {"collection":"ledger","case":"undeclared-movement","reason":"MOVEMENT_MANIFEST_MISMATCH"},
+    {"collection":"network","case":"tank-completeness-false","reason":"A:INCOMPLETE_MOVEMENT_MANIFEST"},
+    {"collection":"network","case":"global-completeness-false","reason":"INCOMPLETE_MANIFEST"},
+    {"collection":"network","case":"duplicate-manifest-id","reason":"INCOMPLETE_MANIFEST"},
+    {"collection":"network","case":"extra-tank","reason":"TANK_MANIFEST_MISMATCH"},
+    {"collection":"network","case":"missing-transfer","reason":"TRANSFER_MANIFEST_MISMATCH"}
+  ],
+  "VB-TRANSFER-05": [
+    {"collection":"network","case":"unknown-tank","reason":"TRANSFER_ENDPOINT_OR_TIME"},
+    {"collection":"network","case":"duplicate-transfer","reason":"DUPLICATE_OR_INVALID_TRANSFER_ID"},
+    {"collection":"network","case":"missing-transfer-observation","reason":"MISSING_TRANSFER_OBSERVATION"},
+    {"collection":"network","case":"external-row-used-as-transfer-observation","reason":"DUPLICATE_OR_INVALID_OBSERVATION_ID"},
+    {"collection":"network","case":"sending-and-receiving-same-observation","reason":"DUPLICATE_OR_INVALID_OBSERVATION_ID"},
+    {"collection":"network","case":"wrong-transfer-account","reason":"TRANSFER_OBSERVATION_IDENTITY"},
+    {"collection":"network","case":"cross-tank-observation","reason":"TRANSFER_OBSERVATION_IDENTITY"},
+    {"collection":"network","case":"transfer-at-end-excluded","reason":"TRANSFER_ENDPOINT_OR_TIME"},
+    {"collection":"network","case":"invalid-date","reason":"TRANSFER_ENDPOINT_OR_TIME"},
+    {"collection":"network","case":"pending-status","reason":"TRANSFER_OBSERVATION_IDENTITY"},
+    {"collection":"network","case":"self-transfer","reason":"TRANSFER_ENDPOINT_OR_TIME"},
+    {"collection":"network","case":"paired-meter-conflict","decision":"TRANSFER_MEASUREMENTS_CONFLICT","noProof":true},
+    {"collection":"network","case":"common-transfer-feasible","decision":"NETWORK_CONSISTENT_WITH_BOUNDS","transferInterval":["90","120"]}
+  ],
+  "VB-NETWORK-06": [
+    {"collection":"network","case":"each-tank-passes-jointly-incompatible","decision":"NETWORK_DISCREPANCY","allLocalPass":true,"deficitKg":"20"},
+    {"collection":"network","case":"zero-total-residual-but-bottleneck","decision":"NETWORK_DISCREPANCY","allLocalPass":true,"deficitKg":"14"},
+    {"collection":"network","case":"bottleneck-repaired","decision":"NETWORK_CONSISTENT_WITH_BOUNDS","transferWitness":{"id":"TRANSFER:DB","kg":"20"}},
+    {"collection":"network","case":"cycle-feasible","decision":"NETWORK_CONSISTENT_WITH_BOUNDS"},
+    {"collection":"network","case":"interval-endpoint-feasible","decision":"NETWORK_CONSISTENT_WITH_BOUNDS"},
+    {"collection":"network","case":"negative-external-net","decision":"NETWORK_DISCREPANCY"}
+  ]
+}

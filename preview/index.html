@@ -1,0 +1,5478 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>VoyageBalance | One transfer, one quantity</title>
+<style>
+:root{--ink:#172e3b;--muted:#526773;--paper:#f1f5f4;--line:#d5e0de;--dark:#102e3b;--green:#107d69;--gold:#a15e03;--red:#aa303b;--blue:#0a6286;--soft:#e6eeed}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1180px;margin:0 auto;padding:24px 18px 48px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1;letter-spacing:-.06em}h2{font-size:1.55rem;letter-spacing:-.035em}h3{font-size:1rem}header{background:linear-gradient(125deg,#102e3b,#134958);border-radius:24px;padding:26px;color:white;display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:end}header p{color:#c5dcd9;margin-top:12px;max-width:630px}small.label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#75dcca}header .side{border-left:1px solid #6b9b9e;padding-left:22px;font-size:.95rem}header .side strong{display:block;color:#9bead9;font-size:1.4rem}section{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:15px}p.sub{color:var(--muted);max-width:900px;margin-top:5px}.controls{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:end;margin:15px 0}.controls label{display:block;font-weight:700}select,input,button,textarea{font:inherit}select,textarea{width:100%;border:1px solid #aebfbd;border-radius:8px;padding:10px;background:white;color:var(--ink)}button{border:0;border-radius:9px;padding:11px 16px;background:#1a615b;color:white;cursor:pointer;font-weight:700}button.secondary{color:var(--ink);background:var(--soft)}button:hover{filter:brightness(.93)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #0a6ca3;outline-offset:3px}.toggle{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.status{border-left:5px solid var(--blue);background:#dcebf0;border-radius:10px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.status[data-type=feasible]{background:#e2f2eb;border-color:var(--green)}.status[data-type=impossible]{background:#fce4e4;border-color:var(--red)}.status[data-type=hold]{background:#fff1d2;border-color:var(--gold)}.status h2{font-size:clamp(1.2rem,3vw,2rem)}.tag{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}#status-explanation{margin-top:5px;color:#314752}.score{font-variant-numeric:tabular-nums;font-weight:900;text-align:right;font-size:1.7rem}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.tile{background:#f4f8f7;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}.tile p{margin-top:7px}.graph{min-height:320px;overflow:auto;background:#f8fbfa;border-radius:12px;margin-top:12px;border:1px solid var(--line)}.graph svg{width:100%;min-width:420px;display:block;height:auto}.node-label{font-size:16px;font-weight:800;fill:var(--ink)}.edge-label{font-size:13px;font-weight:700;fill:var(--blue)}.minor{font-size:12px;fill:var(--muted)}.columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}.green{color:var(--green);font-weight:700}.red{color:var(--red);font-weight:700}details{margin-top:12px;border:1px solid var(--line);padding:11px;border-radius:9px}summary{cursor:pointer;font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24em;overflow:auto;background:#f1f5f4;padding:12px;border-radius:8px;font-size:.78rem}textarea{min-height:200px;font:13px/1.45 ui-monospace,monospace;margin-top:10px}input[type=range]{width:100%;accent-color:var(--green)}#slider-block{border:1px solid var(--line);padding:12px;border-radius:10px;margin:12px 0}#slider-block[hidden]{display:none}a{color:var(--blue)}.rule{border-bottom:1px solid var(--line);padding:14px 0}.rule:last-child{border:0}.rule code{font-size:.76rem;overflow-wrap:anywhere}.meta{overflow-wrap:anywhere;font-size:.8rem;color:var(--muted);margin:8px 0}.footer{color:var(--muted);font-size:.85rem;padding:15px 3px}#error{color:var(--red);font-weight:700;margin:8px 0}#error:empty{display:none}@media(max-width:760px){header,.grid,.controls,.columns{grid-template-columns:1fr}header{padding:20px;gap:12px}header .side{display:none}.status{grid-template-columns:1fr}.score{text-align:left}.graph svg{min-width:360px}section{padding:16px}}
+</style></head>
+<body><main>
+<header><div><small class="label">Knolo Knowledge Pack · Lane 3</small><h1>VoyageBalance</h1><p>Four tanks can pass their individual fuel checks while the vessel fails shared-transfer conservation. Review the evidence together, never assign two different quantities to one transfer.</p></div><div class="side"><strong>Exact integer mass balance</strong>Local-first, reusable rules; independently replayable verification. Synthetic demonstrations only.</div></header>
+<section><h2>Explore the network</h2><p class="sub">Choose a retained scenario, then edit the input to run the same exact solver locally.</p>
+<div class="controls"><div><label for="preset">Synthetic scenario</label><select id="preset"></select></div><button id="reset" class="secondary">Reset scenario</button></div>
+<div class="status" id="status" role="status" aria-live="polite"><div><div class="tag" id="status-tag"></div><h2 id="decision"></h2><p id="status-explanation"></p></div><div class="score" id="score"></div></div>
+<div id="slider-block" hidden><label for="capacity"><strong>D → B shared interval: <span id="capacity-value">0–6</span> kg</strong></label><p class="sub">Move the slider to replace both meter observations with one exact quantity. At 20 kg the bottleneck clears.</p><input type="range" id="capacity" min="0" max="30" step="1" value="3"></div>
+<div class="grid"><div><h3 style="margin-top:16px">Shared transfers</h3><div class="graph" id="network" aria-label="Tank network diagram"></div><p class="meta" id="cut-legend"></p></div><div><div class="tile"><h3>Isolated tank checks</h3><p class="sub" id="isolated-lead"></p><div class="scroll"><table><thead><tr><th>Tank</th><th>Residual bounds</th><th>Local</th></tr></thead><tbody id="isolated"></tbody></table></div></div><div class="tile"><h3>Joint proof</h3><div id="joint"></div></div></div></div>
+<details id="sensitivity-panel"><summary>Counterfactual bound sensitivity (diagnostic only)</summary><p class="sub">Test whether one hypothetical mathematical upper interval bound, widened in isolation, could resolve the contradiction. The original measurements and ledger are not changed. This does not propose changing any records or actual operating limits.</p><div class="columns" style="margin-top:12px"><div><label for="sensitivity-transfer"><b>Transfer</b></label><select id="sensitivity-transfer"></select></div><div><label for="sensitivity-cap"><b>Maximum extra hypothetical kg</b></label><input id="sensitivity-cap" inputmode="numeric" value="100" style="width:100%;padding:10px;border:1px solid #aebfbd;border-radius:8px"></div></div><button id="sensitivity-run" style="margin-top:10px">Check mathematical lower bound</button><div class="tile" id="sensitivity-output" aria-live="polite">Select a valid synthetic network and run the diagnostic.</div><details><summary>Counterfactual witness and cut</summary><pre id="sensitivity-json"></pre></details></details><details id="edit-panel"><summary>Edit the synthetic JSON (runs locally)</summary><textarea id="source" spellcheck="false" aria-label="Synthetic network JSON"></textarea><div id="error" role="alert"></div><div class="toggle"><button id="calculate">Recalculate from JSON</button><button id="download" class="secondary">Save computed result</button></div></details><details><summary>How the joint certificate works</summary><p class="sub">A shared transfer is an edge with a lower and upper mass bound. For each tank the external residual interval is calculated separately from opening + external receipts − consumption − closing. Add an abstract OUTSIDE vertex and signed interval edges into each tank. Conservation then becomes a bounded-circulation problem. Subtract every lower bound, balance the remaining demands using an auxiliary flow network, and check if every demand can be met. A feasible witness lists a single value for every edge. If a reachable cut has less capacity than required flow, no feasible assignment exists. Python independently reconstructs the edges and verifies retained certificates; the UI itself runs the exact same JavaScript calculation on each edited input.</p></details><details><summary>Computed result and complete mathematical certificate</summary><pre id="result-json"></pre></details>
+</section>
+<section><h2>Rule provenance</h2><p class="sub">Six rule objects came from a live local Knolo query against the pinned image. These retained receipt links prove retrieval integrity, not the truth of inventory values or a guarantee about real ships. Edits in the demo compute new illustrative results; they do not issue new Knolo receipts.</p><div id="rules"></div><p class="meta">Image SHA-256: <code id="pin"></code></p><p class="meta">State root: <code id="root"></code></p></section>
+<div class="footer">VoyageBalance · Original synthetic example · No network calls, real vessel data, credentials, or operational decisions. Use CLI and independent Python verifier to reproduce the retained certificates.</div>
+</main><script>
+const RULES = ['VB-IDENTITY-01','VB-UNITS-02','VB-BALANCE-03','VB-EVIDENCE-04'];
+const bad = (reasons) => ({decision:'HOLD',reasons:[...new Set(reasons)],ruleIds:RULES});
+const utc = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().replace('.000Z','Z')===x;
+const id = x => typeof x === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(x);
+function mass(row) {
+  if (!['kg','t'].includes(row.unit) || !Number.isSafeInteger(row.amount) || !Number.isSafeInteger(row.bound) || row.amount<0 || row.bound<0 || row.bound>row.amount) return null;
+  let factor=row.unit==='t'?1000n:1n;
+  return {value:BigInt(row.amount)*factor,bound:BigInt(row.bound)*factor};
+}
+function reconcile(input) {
+  if(!input || typeof input!=='object' || Array.isArray(input)) return bad(['INVALID_INPUT']);
+  const e=[];
+  let {vessel,tank,start,end,complete,movementIds,rows}=input;
+  if(!id(vessel)||!id(tank)||!utc(start)||!utc(end)||start>=end) e.push('INVALID_PERIOD_OR_IDENTITY');
+  if(complete!==true||!Array.isArray(movementIds)||!movementIds.every(id)||new Set(movementIds).size!==movementIds.length) e.push('INCOMPLETE_MOVEMENT_MANIFEST');
+  if(!Array.isArray(rows)||!rows.every(r=>r && typeof r==='object' && !Array.isArray(r))) return bad([...e,'INVALID_ROWS']);
+  const seen=new Set(), moves=new Set(); let openings=0, closings=0, residual=0n, uncertainty=0n;
+  for(const r of rows) {
+    if(!id(r.id)||seen.has(r.id)) e.push('DUPLICATE_OR_INVALID_ROW_ID');
+    seen.add(r.id);
+    if(r.vessel!==vessel||r.tank!==tank||r.status!=='accepted') e.push('ROW_IDENTITY_OR_STATUS');
+    if(!utc(r.time)) e.push('INVALID_TIMESTAMP');
+    if(r.kind==='opening'){openings++;if(r.time!==start)e.push('OPENING_BOUNDARY');}
+    else if(r.kind==='closing'){closings++;if(r.time!==end)e.push('CLOSING_BOUNDARY');}
+    else if(r.kind==='received'||r.kind==='consumed'){moves.add(r.id);if(!(r.time>=start&&r.time<end))e.push('MOVEMENT_OUTSIDE_PERIOD');}
+    else {e.push('UNKNOWN_KIND');continue;}
+    const m=mass(r);if(!m){e.push('UNSUPPORTED_MASS_OR_BOUND');continue;}
+    uncertainty+=m.bound; residual+=(r.kind==='opening'||r.kind==='received'?1n:-1n)*m.value;
+  }
+  if(openings!==1||closings!==1)e.push('INVENTORY_BOUNDARY_COUNT');
+  if(Array.isArray(movementIds)&&(movementIds.length!==moves.size||movementIds.some(x=>!moves.has(x))))e.push('MOVEMENT_MANIFEST_MISMATCH');
+  if(e.length)return bad(e);
+  let lo=residual-uncertainty,hi=residual+uncertainty;
+  return {decision:lo<=0n&&hi>=0n?'CONSISTENT_WITH_BOUNDS':'DISCREPANCY',residualKg:String(residual),uncertaintyKg:String(uncertainty),possibleResidualKg:[String(lo),String(hi)],ruleIds:RULES};
+}
+
+
+const networkRules = ['VB-IDENTITY-01','VB-UNITS-02','VB-BALANCE-03','VB-EVIDENCE-04','VB-TRANSFER-05','VB-NETWORK-06'];
+const validID=x=>typeof x==='string'&&/^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(x);
+const validUTC=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().replace('.000Z','Z')===x;
+const validManifest=(m)=>Array.isArray(m)&&m.every(validID)&&new Set(m).size===m.length;
+const same=(m,s)=>m.length===s.size&&m.every(x=>s.has(x));
+const range=(o)=> {
+  if(!o || !['kg','t'].includes(o.unit)||!Number.isSafeInteger(o.amount)||!Number.isSafeInteger(o.bound)||o.amount<0||o.bound<0||o.bound>o.amount)return null;
+  const f=o.unit==='t'?1000n:1n,a=BigInt(o.amount)*f,b=BigInt(o.bound)*f;return [a-b,a+b];
+};
+const max=(a,b)=>a>b?a:b,min=(a,b)=>a<b?a:b;
+const stringifyBounds=([l,u])=>[String(l),String(u)];
+const hold=(reasons)=>({decision:'HOLD',reasons:[...new Set(reasons)],ruleIds:networkRules});
+/**
+ * Exact bounded circulation. For each original edge set f=lo+x, 0<=x<=hi-lo.
+ * Add source->vertices with surplus incoming lower-bound flow, and
+ * vertices needing incoming flow->sink. A full auxiliary flow is necessary
+ * and sufficient for conservation. Signed lower bounds on external edges are
+ * legal; only residual capacities must be nonnegative.
+ */
+function solveCirculation(vertices, edges) {
+  const N=vertices.length, S=N,T=N+1;const graph=Array.from({length:N+2},()=>[]),balance=Array(N).fill(0n);
+  function add(u,v,cap) {
+    if(cap<0n)throw Error('negative capacity');
+    const f={to:v,cap,original:cap,rev:graph[v].length};
+    const r={to:u,cap:0n,original:0n,rev:graph[u].length};
+    graph[u].push(f);graph[v].push(r);return f;
+  }
+  const index=new Map(vertices.map((v,i)=>[v,i])); if(index.size!==N)throw Error('duplicate vertex');
+  const originals=edges.map(e=>{
+    const u=index.get(e.from),v=index.get(e.to);if(u===undefined||v===undefined||u===v||e.hi<e.lo)throw Error('invalid edge');
+    balance[u]-=e.lo;balance[v]+=e.lo;return {e,arc:add(u,v,e.hi-e.lo)};
+  });
+  let required=0n;for(let i=0;i<N;i++){if(balance[i]>0n){add(S,i,balance[i]);required+=balance[i];}else if(balance[i]<0n)add(i,T,-balance[i]);}
+  let total=0n;
+  // Edmonds-Karp: finite BFS augmentations, exact capacities, no recursion.
+  while(true){
+    const parents=Array(N+2).fill(null),q=[S];parents[S]=[-1,-1];
+    for(let i=0;i<q.length&&parents[T]===null;i++){let u=q[i];for(let j=0;j<graph[u].length;j++){let a=graph[u][j];if(a.cap>0n&&parents[a.to]===null){parents[a.to]=[u,j];q.push(a.to);if(a.to===T)break;}}}
+    if(parents[T]===null){
+      const reachable=q.filter(v=>v<N).map(v=>vertices[v]);
+      // Total capacity of the original auxiliary arcs crossing the reachable cut.
+      const set=new Set(q);let cut=0n;for(let u of q)for(let a of graph[u])if(!set.has(a.to))cut+=a.original;
+      if(total!==cut)throw Error('max-flow/min-cut mismatch');
+      if(total!==required)return {feasible:false,required,delivered:total,cutCapacity:cut,reachable};
+      const values=originals.map(({e,arc})=>({id:e.id,from:e.from,to:e.to,value:e.lo+arc.original-arc.cap,lo:e.lo,hi:e.hi}));
+      const conserved=new Map(vertices.map(v=>[v,0n]));
+      for(const e of values){if(e.value<e.lo||e.value>e.hi)throw Error('invalid witness bounds');conserved.set(e.from,conserved.get(e.from)-e.value);conserved.set(e.to,conserved.get(e.to)+e.value);}
+      if([...conserved.values()].some(x=>x!==0n))throw Error('invalid witness conservation');
+      return {feasible:true,values};
+    }
+    let push=null;for(let v=T;v!==S;){const [u,j]=parents[v];const a=graph[u][j];push=push===null?a.cap:min(push,a.cap);v=u;}
+    for(let v=T;v!==S;){const[u,j]=parents[v];const a=graph[u][j];a.cap-=push;graph[v][a.rev].cap+=push;v=u;}
+    total+=push;
+  }
+}
+function reviewNetwork(input) {
+  if(!input||typeof input!=='object'||Array.isArray(input))return hold(['INVALID_INPUT']);
+  const e=[];const {vessel,start,end,complete,tankIds,tanks,transferIds,transfers}=input;
+  if(!validID(vessel)||!validUTC(start)||!validUTC(end)||start>=end)e.push('INVALID_PERIOD_OR_VESSEL');
+  if(complete!==true||!validManifest(tankIds)||!validManifest(transferIds))e.push('INCOMPLETE_MANIFEST');
+  if(!Array.isArray(tanks)||!Array.isArray(transfers))return hold([...e,'INVALID_COLLECTION']);
+  // Browser-demo/CLI guard: bounded example size, not an arbitrary production solver.
+  if(tanks.length<1||tanks.length>100||transfers.length>1000)return hold([...e,'EXAMPLE_SIZE_LIMIT']);
+  const tankSet=new Set(),rowSet=new Set(),transferSet=new Set(),residuals=[],pairs=[],conflicts=[];
+  const claim=(key)=>{if(!validID(key)||rowSet.has(key))e.push('DUPLICATE_OR_INVALID_OBSERVATION_ID');rowSet.add(key);};
+  for(const t of tanks) {
+    if(!t||!validID(t.tank)||t.tank==='OUTSIDE'||tankSet.has(t.tank)){e.push('DUPLICATE_OR_INVALID_TANK');continue;}
+    tankSet.add(t.tank);
+    // Each tank must independently assert complete external inventory evidence.
+    const normalized={...t,vessel,start,end};
+    if(t.vessel!==vessel||t.start!==start||t.end!==end)e.push('TANK_PERIOD_OR_VESSEL');
+    const r=reconcile(normalized);
+    if(r.decision==='HOLD'){e.push(...r.reasons.map(x=>t.tank+':'+x));continue;}
+    for(const row of t.rows)claim(row.id);
+    residuals.push({tank:t.tank,range:r.possibleResidualKg.map(BigInt)});
+  }
+  if(validManifest(tankIds)&&!same(tankIds,tankSet))e.push('TANK_MANIFEST_MISMATCH');
+  for(const tr of transfers) {
+    if(!tr||!validID(tr.id)||transferSet.has(tr.id)){e.push('DUPLICATE_OR_INVALID_TRANSFER_ID');continue;}
+    transferSet.add(tr.id);
+    if(!tankSet.has(tr.from)||!tankSet.has(tr.to)||tr.from===tr.to||!validUTC(tr.time)||tr.time<start||tr.time>=end)e.push('TRANSFER_ENDPOINT_OR_TIME');
+    if(!tr.send||!tr.receive){e.push('MISSING_TRANSFER_OBSERVATION');continue;}
+    claim(tr.send.id);claim(tr.receive.id);
+    if(tr.send.tank!==tr.from||tr.receive.tank!==tr.to||tr.send.transferId!==tr.id||tr.receive.transferId!==tr.id||tr.send.time!==tr.time||tr.receive.time!==tr.time||tr.send.status!=='accepted'||tr.receive.status!=='accepted')e.push('TRANSFER_OBSERVATION_IDENTITY');
+    const a=range(tr.send),b=range(tr.receive);
+    if(!a||!b){e.push('UNSUPPORTED_TRANSFER_MASS_OR_BOUND');continue;}
+    const lo=max(a[0],b[0]),hi=min(a[1],b[1]);
+    if(lo>hi){conflicts.push({transferId:tr.id,sendingKg:stringifyBounds(a),receivingKg:stringifyBounds(b)});continue;}
+    pairs.push({id:tr.id,from:tr.from,to:tr.to,lo,hi,sendingKg:stringifyBounds(a),receivingKg:stringifyBounds(b)});
+  }
+  if(validManifest(transferIds)&&!same(transferIds,transferSet))e.push('TRANSFER_MANIFEST_MISMATCH');
+  if(e.length)return hold(e);
+  if(conflicts.length)return {decision:'TRANSFER_MEASUREMENTS_CONFLICT',conflicts,ruleIds:networkRules};
+  // Isolated comparison: independent edge extrema may locally include zero.
+  // This is necessary but not sufficient for network feasibility.
+  const isolated=residuals.map(({tank,range})=>{
+    let lo=range[0],hi=range[1];for(const p of pairs){if(p.from===tank){lo-=p.hi;hi-=p.lo;}if(p.to===tank){lo+=p.lo;hi+=p.hi;}}
+    return {tank,possibleResidualKg:stringifyBounds([lo,hi]),locallyConsistent:lo<=0n&&hi>=0n};
+  });
+  const edges=[...residuals.map(({tank,range})=>({id:'EXTERNAL:'+tank,from:'OUTSIDE',to:tank,lo:range[0],hi:range[1]})),...pairs.map(p=>({id:'TRANSFER:'+p.id,from:p.from,to:p.to,lo:p.lo,hi:p.hi}))];
+  const solution=solveCirculation(['OUTSIDE',...residuals.map(x=>x.tank)],edges);
+  return {decision:solution.feasible?'NETWORK_CONSISTENT_WITH_BOUNDS':'NETWORK_DISCREPANCY',
+    tanks:residuals.map(({tank,range})=>({tank,externalResidualKg:stringifyBounds(range)})),
+    transfers:pairs.map(p=>({id:p.id,from:p.from,to:p.to,sendingKg:p.sendingKg,receivingKg:p.receivingKg,commonKg:stringifyBounds([p.lo,p.hi])})),
+    isolated,
+    proof:solution.feasible?{kind:'feasible-assignment',values:solution.values.map(x=>({id:x.id,from:x.from,to:x.to,kg:String(x.value),boundsKg:stringifyBounds([x.lo,x.hi])}))}:{kind:'infeasible-cut',requiredKg:String(solution.required),deliveredKg:String(solution.delivered),deficitKg:String(solution.required-solution.delivered),cutCapacityKg:String(solution.cutCapacity),reachableVertices:solution.reachable},
+    ruleIds:networkRules};
+}
+
+/**
+ * Isolated, synthetic counterfactual. This never edits observed quantities,
+ * the retained result, an input file, or claimed receipt evidence. It asks:
+ * if one mathematical upper interval bound alone were wider, how much
+ * additional room is needed for simultaneous conservation?
+ */
+function assessUpperBound(input,transferId,maxExtraKg='1000') {
+  const base=reviewNetwork(input);
+  const scope='Counterfactual bound sensitivity for synthetic examples, not corrected evidence, an operating instruction, or a recommendation to change records.';
+  if(typeof maxExtraKg!=='string'||! /^(0|[1-9][0-9]{0,8})$/.test(maxExtraKg))return {decision:'INVALID_SEARCH_LIMIT',scope};
+  if(base.decision==='HOLD'||base.decision==='TRANSFER_MEASUREMENTS_CONFLICT')return {decision:'NOT_APPLICABLE',baseDecision:base.decision,scope};
+  const selected=base.transfers.find(t=>t.id===transferId);
+  if(!selected)return {decision:'UNKNOWN_TRANSFER',baseDecision:base.decision,scope};
+  const cap=BigInt(maxExtraKg),oldHi=BigInt(selected.commonKg[1]),oldLo=BigInt(selected.commonKg[0]),id='TRANSFER:'+transferId;
+  const vertices=['OUTSIDE',...base.tanks.map(t=>t.tank)];
+  const edges=[...base.tanks.map(t=>({id:'EXTERNAL:'+t.tank,from:'OUTSIDE',to:t.tank,lo:BigInt(t.externalResidualKg[0]),hi:BigInt(t.externalResidualKg[1])})),...base.transfers.map(t=>({id:'TRANSFER:'+t.id,from:t.from,to:t.to,lo:BigInt(t.commonKg[0]),hi:BigInt(t.commonKg[1])}))];
+  const solve=extra=>solveCirculation(vertices,edges.map(e=>e.id===id?{...e,hi:e.hi+extra}:e));
+  const encode = (r) => r.feasible?{kind:'feasible-assignment',values:r.values.map(x=>({id:x.id,from:x.from,to:x.to,kg:String(x.value),boundsKg:[String(x.lo),String(x.hi)]}))}:{kind:'infeasible-cut',requiredKg:String(r.required),deliveredKg:String(r.delivered),deficitKg:String(r.required-r.delivered),cutCapacityKg:String(r.cutCapacity),reachableVertices:r.reachable};
+  const header={transferId,originalUpperKg:String(oldHi),originalLowerKg:String(oldLo),maxExtraKg,baseDecision:base.decision,scope};
+  if(base.decision==='NETWORK_CONSISTENT_WITH_BOUNDS')return {...header,decision:'ALREADY_CONSISTENT',minimumExtraKg:'0',newUpperKg:String(oldHi),feasibleAtMinimum:base.proof};
+  // Widening a single upper bound (keeping every other bound fixed) is monotone.
+  const ceiling=solve(cap);
+  if(!ceiling.feasible)return {...header,decision:'NO_FEASIBLE_WIDENING_WITHIN_LIMIT',testedUpperKg:String(oldHi+cap),infeasibleAtLimit:encode(ceiling)};
+  let low=0n,high=cap;
+  while(high-low>1n){const mid=(low+high)/2n;if(solve(mid).feasible)high=mid;else low=mid;}
+  const at=solve(high),before=solve(high-1n);
+  if(!at.feasible||before.feasible)throw Error('sensitivity boundary check failed');
+  return {...header,decision:'MINIMUM_HYPOTHETICAL_WIDENING',minimumExtraKg:String(high),newUpperKg:String(oldHi+high),feasibleAtMinimum:encode(at),infeasibleImmediatelyBelow:encode(before)};
+}
+
+const fixtures=[
+  {
+    "name": "common-transfer-feasible",
+    "expected": "NETWORK_CONSISTENT_WITH_BOUNDS",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "each-tank-passes-jointly-incompatible",
+    "expected": "NETWORK_DISCREPANCY",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1120,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 30,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 120,
+            "bound": 30,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "zero-total-residual-but-bottleneck",
+    "expected": "NETWORK_DISCREPANCY",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "transferIds": [
+        "AB",
+        "CD",
+        "DB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1120,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "C",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "C-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "C",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "C-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 880,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "C",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "D",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "D-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "D",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "D-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "D",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "CD-SEND",
+            "transferId": "CD",
+            "tank": "C",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "CD-RECV",
+            "transferId": "CD",
+            "tank": "D",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        },
+        {
+          "id": "DB",
+          "from": "D",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "DB-SEND",
+            "transferId": "DB",
+            "tank": "D",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 3,
+            "bound": 3,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "DB-RECV",
+            "transferId": "DB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 3,
+            "bound": 3,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "bottleneck-repaired",
+    "expected": "NETWORK_CONSISTENT_WITH_BOUNDS",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "transferIds": [
+        "AB",
+        "CD",
+        "DB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1120,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "C",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "C-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "C",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "C-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 880,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "C",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "D",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "D-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "D",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "D-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "D",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "CD-SEND",
+            "transferId": "CD",
+            "tank": "C",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "CD-RECV",
+            "transferId": "CD",
+            "tank": "D",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        },
+        {
+          "id": "DB",
+          "from": "D",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "DB-SEND",
+            "transferId": "DB",
+            "tank": "D",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 20,
+            "bound": 0,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "DB-RECV",
+            "transferId": "DB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 20,
+            "bound": 0,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "cycle-feasible",
+    "expected": "NETWORK_CONSISTENT_WITH_BOUNDS",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B",
+        "C"
+      ],
+      "transferIds": [
+        "AB",
+        "BC",
+        "CA"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "C",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "C-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "C",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "C-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "C",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 10,
+            "bound": 1,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 10,
+            "bound": 1,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "BC-SEND",
+            "transferId": "BC",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 10,
+            "bound": 1,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "BC-RECV",
+            "transferId": "BC",
+            "tank": "C",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 10,
+            "bound": 1,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "CA-SEND",
+            "transferId": "CA",
+            "tank": "C",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 10,
+            "bound": 1,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "CA-RECV",
+            "transferId": "CA",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 10,
+            "bound": 1,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "no-transfers-each-zero",
+    "expected": "NETWORK_CONSISTENT_WITH_BOUNDS",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": []
+    }
+  },
+  {
+    "name": "negative-external-net",
+    "expected": "NETWORK_DISCREPANCY",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A"
+      ],
+      "transferIds": [],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1001,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": []
+    }
+  },
+  {
+    "name": "interval-endpoint-feasible",
+    "expected": "NETWORK_CONSISTENT_WITH_BOUNDS",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 910,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1090,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 10,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 90,
+            "bound": 0,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "uncertainty-allows-common-value",
+    "expected": "NETWORK_CONSISTENT_WITH_BOUNDS",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 10,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 10,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1120,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 0,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 0,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "paired-meter-conflict",
+    "expected": "TRANSFER_MEASUREMENTS_CONFLICT",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1120,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 1,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 120,
+            "bound": 1,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown-tank",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "Z",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "duplicate-transfer",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing-transfer",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": []
+    }
+  },
+  {
+    "name": "missing-transfer-observation",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "external-row-used-as-transfer-observation",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "A-O",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "sending-and-receiving-same-observation",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "wrong-transfer-account",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "OTHER",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "cross-tank-observation",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsupported-litres",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "L",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "transfer-at-end-excluded",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-02T00:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "invalid-date",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-02-31T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative-bound",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": -1,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "tank-interval-mismatch",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-03T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "tank-missing-closing",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "tank-completeness-false",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": false,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "global-completeness-false",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": false,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "duplicate-manifest-id",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB",
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "duplicate-tank-id",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "extra-tank",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "negative-qty",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": -1,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "pending-status",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "pending"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "self-transfer",
+    "expected": "HOLD",
+    "input": {
+      "vessel": "DEMO-VESSEL",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-02T00:00:00Z",
+      "complete": true,
+      "tankIds": [
+        "A",
+        "B"
+      ],
+      "transferIds": [
+        "AB"
+      ],
+      "tanks": [
+        {
+          "tank": "A",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "A-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "A-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 900,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "A",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        },
+        {
+          "tank": "B",
+          "vessel": "DEMO-VESSEL",
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-02T00:00:00Z",
+          "complete": true,
+          "movementIds": [],
+          "rows": [
+            {
+              "id": "B-O",
+              "kind": "opening",
+              "time": "2026-01-01T00:00:00Z",
+              "amount": 1000,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            },
+            {
+              "id": "B-Z",
+              "kind": "closing",
+              "time": "2026-01-02T00:00:00Z",
+              "amount": 1100,
+              "bound": 0,
+              "unit": "kg",
+              "tank": "B",
+              "vessel": "DEMO-VESSEL",
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "A",
+          "time": "2026-01-01T12:00:00Z",
+          "send": {
+            "id": "AB-SEND",
+            "transferId": "AB",
+            "tank": "A",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 100,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          },
+          "receive": {
+            "id": "AB-RECV",
+            "transferId": "AB",
+            "tank": "B",
+            "time": "2026-01-01T12:00:00Z",
+            "amount": 110,
+            "bound": 20,
+            "unit": "kg",
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  }
+]
+;
+const replay={
+  "pin": {
+    "sha256": "4d21d0dc4aee0b61ace465b23bf127903eee831b16ed441789b11d276cc5bf79",
+    "stateRoot": "sha256-bc00981fa1f877c05e55d0588bf6e2c473db4f3c2139740af222377f366c2e68"
+  },
+  "retrieved": [
+    {
+      "rule": "VB-IDENTITY-01",
+      "objectId": "sha256-2a6b4636464b0ec06a513d033de65740c93c82e16b03cdb2a895118f99c800b7",
+      "receipt": "qr_4a7215ee85e84047bebff197",
+      "verified": true,
+      "ruleText": "For an offline illustrative fuel ledger, require one vessel label, one tank label, a UTC half-open interval [start,end), one opening inventory at start and one closing inventory at end. Movement timestamps must fall inside that interval. Unique nonempty record IDs apply across all records; duplicate IDs are a HOLD even if the quantities agree. Do not silently deduplicate or extrapolate outside the period. Missing or contradictory identity, status, or time evidence requires HOLD."
+    },
+    {
+      "rule": "VB-UNITS-02",
+      "objectId": "sha256-77e377fdd769b9bc61b0217ad10f13c9f86cc2dcff565fdfb9bb4fa6abccee9a",
+      "receipt": "qr_e8a7fbb3c3e34bdf8a7a59b2",
+      "verified": true,
+      "ruleText": "Normalize quantities and uncertainty bounds to kilograms using exact integer arithmetic: kg amounts are themselves; metric tonnes multiply by 1000. Require explicitly stated mass units, nonnegative integer values and bounds, and a bound no larger than the amount. Volume readings require separately reviewed density and measurement basis; this example deliberately does not convert litres. Any unsupported or missing unit or uncertainty requires HOLD, never infer a density."
+    },
+    {
+      "rule": "VB-BALANCE-03",
+      "objectId": "sha256-da96b138785ec9bfa15a80014a5d3865e080387e7550a47459824e177cbe0d85",
+      "receipt": "qr_f177ed3992dd42cb86463dbb",
+      "verified": true,
+      "ruleText": "After completeness, identity and units pass, compute residual R = opening + received - consumed - closing. Sum the four categories' absolute uncertainty bounds into U; rounding is not needed with integer kilograms. The possible residual lies within [R-U,R+U]. If zero falls inside this closed interval, including exactly at an endpoint, label CONSISTENT_WITH_BOUNDS; otherwise DISCREPANCY. Neither label proves actual inventory, accuracy, negligence, or compliance. Do not average or cancel bounds without justified dependence information."
+    },
+    {
+      "rule": "VB-EVIDENCE-04",
+      "objectId": "sha256-a269867786f387d58d4b019da24972cd90e91a9099bd5488f417751354fe6a28",
+      "receipt": "qr_9a88ae9c67424e619c5c63e1",
+      "verified": true,
+      "ruleText": "Require explicit complete=true and an exact set of declared movement IDs before doing arithmetic. Missing, extra, repeated, or invalid rows yield HOLD, even when totals reconcile. A pinned Knowledge Image plus a verified query receipt establishes which rule text was retrieved, not the truth of inventory values or arithmetic. Report the rule IDs and numerical residual, interval and decision; for HOLD report reasons without a misleading computed residual. This is a synthetic teaching and data-review example, not a vessel operation, compliance, or safety decision."
+    },
+    {
+      "rule": "VB-TRANSFER-05",
+      "objectId": "sha256-917ed1f063120ee674062aca63423ded2b61a27e01991c58d31c476db67e006d",
+      "receipt": "qr_43f24fd6526a40a48defc1bf",
+      "verified": true,
+      "ruleText": "An internal transfer has one ID, one time within the review period, distinct sending and receiving tanks, and one independently identified accepted observation from each side. Apply the mass-unit rule to both observations. Intersect their closed uncertainty intervals; if they do not overlap, label TRANSFER_MEASUREMENTS_CONFLICT and stop network computation. A missing, duplicate, undeclared or contradictory record yields HOLD. Every transfer must use one common feasible amount in both tanks: never select an independent quantity per tank."
+    },
+    {
+      "rule": "VB-NETWORK-06",
+      "objectId": "sha256-8a90c65f13dc55db9309f4ea023cf0d7439d0157b0c9096e4ef9a8f400128849",
+      "receipt": "qr_cde53797ab404042a249f050",
+      "verified": true,
+      "ruleText": "For each tank, derive interval [L,U] for the external residual from opening, external receipts, consumption and closing; internal transfers are excluded from those external rows. A single transfer amount must belong to its paired observation intersection. The same amount leaves its source and enters its destination. Find one integer-kilogram assignment with outgoing minus incoming within [L,U] at every tank simultaneously. Use bounded circulation or an equivalent exact solver; if no assignment exists, report NETWORK_DISCREPANCY even if isolated tank checks pass. A feasible witness establishes consistency with the declared bounds, not actual measurements. Report all declared limits, matched transfer bounds, feasible assignment or unmet-flow certificate, and evidence limitations."
+    }
+  ],
+  "examples": [
+    {
+      "name": "common-transfer-feasible",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-100",
+            "-100"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "80",
+            "120"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "120"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-20",
+            "10"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-10",
+            "20"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "100",
+            "boundsKg": [
+              "100",
+              "100"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "-100",
+            "boundsKg": [
+              "-100",
+              "-100"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "100",
+            "boundsKg": [
+              "90",
+              "120"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "each-tank-passes-jointly-incompatible",
+      "decision": "NETWORK_DISCREPANCY",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-120",
+            "-120"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "70",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "150"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "infeasible-cut",
+        "requiredKg": "30",
+        "deliveredKg": "10",
+        "deficitKg": "20",
+        "cutCapacityKg": "10",
+        "reachableVertices": [
+          "OUTSIDE"
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "zero-total-residual-but-bottleneck",
+      "decision": "NETWORK_DISCREPANCY",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-120",
+            "-120"
+          ]
+        },
+        {
+          "tank": "C",
+          "externalResidualKg": [
+            "120",
+            "120"
+          ]
+        },
+        {
+          "tank": "D",
+          "externalResidualKg": [
+            "-100",
+            "-100"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "90",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "sendingKg": [
+            "90",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        },
+        {
+          "id": "DB",
+          "from": "D",
+          "to": "B",
+          "sendingKg": [
+            "0",
+            "6"
+          ],
+          "receivingKg": [
+            "0",
+            "6"
+          ],
+          "commonKg": [
+            "0",
+            "6"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-30",
+            "16"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "C",
+          "possibleResidualKg": [
+            "-10",
+            "30"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "D",
+          "possibleResidualKg": [
+            "-16",
+            "30"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "infeasible-cut",
+        "requiredKg": "40",
+        "deliveredKg": "26",
+        "deficitKg": "14",
+        "cutCapacityKg": "26",
+        "reachableVertices": [
+          "C",
+          "D"
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "bottleneck-repaired",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-120",
+            "-120"
+          ]
+        },
+        {
+          "tank": "C",
+          "externalResidualKg": [
+            "120",
+            "120"
+          ]
+        },
+        {
+          "tank": "D",
+          "externalResidualKg": [
+            "-100",
+            "-100"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "90",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "sendingKg": [
+            "90",
+            "130"
+          ],
+          "receivingKg": [
+            "90",
+            "130"
+          ],
+          "commonKg": [
+            "90",
+            "130"
+          ]
+        },
+        {
+          "id": "DB",
+          "from": "D",
+          "to": "B",
+          "sendingKg": [
+            "20",
+            "20"
+          ],
+          "receivingKg": [
+            "20",
+            "20"
+          ],
+          "commonKg": [
+            "20",
+            "20"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-10",
+            "30"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "C",
+          "possibleResidualKg": [
+            "-10",
+            "30"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "D",
+          "possibleResidualKg": [
+            "-30",
+            "10"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "100",
+            "boundsKg": [
+              "100",
+              "100"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "-120",
+            "boundsKg": [
+              "-120",
+              "-120"
+            ]
+          },
+          {
+            "id": "EXTERNAL:C",
+            "from": "OUTSIDE",
+            "to": "C",
+            "kg": "120",
+            "boundsKg": [
+              "120",
+              "120"
+            ]
+          },
+          {
+            "id": "EXTERNAL:D",
+            "from": "OUTSIDE",
+            "to": "D",
+            "kg": "-100",
+            "boundsKg": [
+              "-100",
+              "-100"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "100",
+            "boundsKg": [
+              "90",
+              "130"
+            ]
+          },
+          {
+            "id": "TRANSFER:CD",
+            "from": "C",
+            "to": "D",
+            "kg": "120",
+            "boundsKg": [
+              "90",
+              "130"
+            ]
+          },
+          {
+            "id": "TRANSFER:DB",
+            "from": "D",
+            "to": "B",
+            "kg": "20",
+            "boundsKg": [
+              "20",
+              "20"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "cycle-feasible",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "tank": "C",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "9",
+            "11"
+          ],
+          "receivingKg": [
+            "9",
+            "11"
+          ],
+          "commonKg": [
+            "9",
+            "11"
+          ]
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C",
+          "sendingKg": [
+            "9",
+            "11"
+          ],
+          "receivingKg": [
+            "9",
+            "11"
+          ],
+          "commonKg": [
+            "9",
+            "11"
+          ]
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A",
+          "sendingKg": [
+            "9",
+            "11"
+          ],
+          "receivingKg": [
+            "9",
+            "11"
+          ],
+          "commonKg": [
+            "9",
+            "11"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-2",
+            "2"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-2",
+            "2"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "C",
+          "possibleResidualKg": [
+            "-2",
+            "2"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "id": "EXTERNAL:C",
+            "from": "OUTSIDE",
+            "to": "C",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "9",
+            "boundsKg": [
+              "9",
+              "11"
+            ]
+          },
+          {
+            "id": "TRANSFER:BC",
+            "from": "B",
+            "to": "C",
+            "kg": "9",
+            "boundsKg": [
+              "9",
+              "11"
+            ]
+          },
+          {
+            "id": "TRANSFER:CA",
+            "from": "C",
+            "to": "A",
+            "kg": "9",
+            "boundsKg": [
+              "9",
+              "11"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "no-transfers-each-zero",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "transfers": [],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "0",
+            "0"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "0",
+            "0"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "0",
+            "boundsKg": [
+              "0",
+              "0"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "negative-external-net",
+      "decision": "NETWORK_DISCREPANCY",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "-1",
+            "-1"
+          ]
+        }
+      ],
+      "transfers": [],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-1",
+            "-1"
+          ],
+          "locallyConsistent": false
+        }
+      ],
+      "proof": {
+        "kind": "infeasible-cut",
+        "requiredKg": "1",
+        "deliveredKg": "0",
+        "deficitKg": "1",
+        "cutCapacityKg": "0",
+        "reachableVertices": [
+          "OUTSIDE"
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "interval-endpoint-feasible",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "90",
+            "90"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-90",
+            "-90"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "90",
+            "110"
+          ],
+          "receivingKg": [
+            "90",
+            "90"
+          ],
+          "commonKg": [
+            "90",
+            "90"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "0",
+            "0"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "0",
+            "0"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "90",
+            "boundsKg": [
+              "90",
+              "90"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "-90",
+            "boundsKg": [
+              "-90",
+              "-90"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "90",
+            "boundsKg": [
+              "90",
+              "90"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "uncertainty-allows-common-value",
+      "decision": "NETWORK_CONSISTENT_WITH_BOUNDS",
+      "tanks": [
+        {
+          "tank": "A",
+          "externalResidualKg": [
+            "90",
+            "110"
+          ]
+        },
+        {
+          "tank": "B",
+          "externalResidualKg": [
+            "-130",
+            "-110"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "sendingKg": [
+            "110",
+            "110"
+          ],
+          "receivingKg": [
+            "110",
+            "110"
+          ],
+          "commonKg": [
+            "110",
+            "110"
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "tank": "A",
+          "possibleResidualKg": [
+            "-20",
+            "0"
+          ],
+          "locallyConsistent": true
+        },
+        {
+          "tank": "B",
+          "possibleResidualKg": [
+            "-20",
+            "0"
+          ],
+          "locallyConsistent": true
+        }
+      ],
+      "proof": {
+        "kind": "feasible-assignment",
+        "values": [
+          {
+            "id": "EXTERNAL:A",
+            "from": "OUTSIDE",
+            "to": "A",
+            "kg": "110",
+            "boundsKg": [
+              "90",
+              "110"
+            ]
+          },
+          {
+            "id": "EXTERNAL:B",
+            "from": "OUTSIDE",
+            "to": "B",
+            "kg": "-110",
+            "boundsKg": [
+              "-130",
+              "-110"
+            ]
+          },
+          {
+            "id": "TRANSFER:AB",
+            "from": "A",
+            "to": "B",
+            "kg": "110",
+            "boundsKg": [
+              "110",
+              "110"
+            ]
+          }
+        ]
+      },
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "paired-meter-conflict",
+      "decision": "TRANSFER_MEASUREMENTS_CONFLICT",
+      "conflicts": [
+        {
+          "transferId": "AB",
+          "sendingKg": [
+            "99",
+            "101"
+          ],
+          "receivingKg": [
+            "119",
+            "121"
+          ]
+        }
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "unknown-tank",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_ENDPOINT_OR_TIME",
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "duplicate-transfer",
+      "decision": "HOLD",
+      "reasons": [
+        "DUPLICATE_OR_INVALID_TRANSFER_ID"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "missing-transfer",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_MANIFEST_MISMATCH"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "missing-transfer-observation",
+      "decision": "HOLD",
+      "reasons": [
+        "MISSING_TRANSFER_OBSERVATION"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "external-row-used-as-transfer-observation",
+      "decision": "HOLD",
+      "reasons": [
+        "DUPLICATE_OR_INVALID_OBSERVATION_ID"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "sending-and-receiving-same-observation",
+      "decision": "HOLD",
+      "reasons": [
+        "DUPLICATE_OR_INVALID_OBSERVATION_ID"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "wrong-transfer-account",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "cross-tank-observation",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "unsupported-litres",
+      "decision": "HOLD",
+      "reasons": [
+        "UNSUPPORTED_TRANSFER_MASS_OR_BOUND"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "transfer-at-end-excluded",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_ENDPOINT_OR_TIME",
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "invalid-date",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_ENDPOINT_OR_TIME",
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "negative-bound",
+      "decision": "HOLD",
+      "reasons": [
+        "UNSUPPORTED_TRANSFER_MASS_OR_BOUND"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "tank-interval-mismatch",
+      "decision": "HOLD",
+      "reasons": [
+        "TANK_PERIOD_OR_VESSEL"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "tank-missing-closing",
+      "decision": "HOLD",
+      "reasons": [
+        "A:INVENTORY_BOUNDARY_COUNT"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "tank-completeness-false",
+      "decision": "HOLD",
+      "reasons": [
+        "A:INCOMPLETE_MOVEMENT_MANIFEST"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "global-completeness-false",
+      "decision": "HOLD",
+      "reasons": [
+        "INCOMPLETE_MANIFEST"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "duplicate-manifest-id",
+      "decision": "HOLD",
+      "reasons": [
+        "INCOMPLETE_MANIFEST"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "duplicate-tank-id",
+      "decision": "HOLD",
+      "reasons": [
+        "DUPLICATE_OR_INVALID_TANK"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "extra-tank",
+      "decision": "HOLD",
+      "reasons": [
+        "TANK_MANIFEST_MISMATCH"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "negative-qty",
+      "decision": "HOLD",
+      "reasons": [
+        "A:UNSUPPORTED_MASS_OR_BOUND"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "pending-status",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    },
+    {
+      "name": "self-transfer",
+      "decision": "HOLD",
+      "reasons": [
+        "TRANSFER_ENDPOINT_OR_TIME",
+        "TRANSFER_OBSERVATION_IDENTITY"
+      ],
+      "ruleIds": [
+        "VB-IDENTITY-01",
+        "VB-UNITS-02",
+        "VB-BALANCE-03",
+        "VB-EVIDENCE-04",
+        "VB-TRANSFER-05",
+        "VB-NETWORK-06"
+      ]
+    }
+  ],
+  "tamperedImageRejected": true,
+  "tamperedReceiptRejected": true
+}
+;
+const $=id=>document.getElementById(id);
+function el(tag,text,parent){const n=document.createElement(tag);if(text!==null)n.textContent=text;parent?.append(n);return n;}
+function svg(tag,attrs={},parent){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));parent?.append(n);return n;}
+function set(id,text){$(id).textContent=text}
+function clean(id){$(id).replaceChildren()}
+let latest=null,current=null,selected=2;
+fixtures.forEach((f,i)=>{const o=el('option',f.name.replaceAll('-',' '),$('preset'));o.value=i});
+$('preset').value=selected;
+const format=pair=>'['+pair.join(', ')+'] kg';
+function line(parent,y,text,attrs={}){const t=svg('text',{x:0,y,...attrs},parent);t.textContent=text;return t;}
+function graph(result) {
+ clean('network');const canvas=svg('svg',{viewBox:'0 0 640 360',role:'img','aria-label':'Diagram of tank transfers'},$('network'));const desc=svg('desc',{},canvas);desc.textContent='Each arrow is a single shared bounded quantity.';
+ const tanks=result.tanks||[],edges=result.transfers||[];const cut=result.proof?.kind==='infeasible-cut'?new Set(result.proof.reachableVertices):null;set('cut-legend',cut?'Dashed tank outlines mark the reachable side of the auxiliary cut. OUTSIDE '+(cut.has('OUTSIDE')?'is':'is not')+' on that side. The diagram does not show auxiliary demand arcs.':'Solid boxes identify local balance results; the joint witness is shown separately.');if(!tanks.length){set('cut-legend','No eligible network diagram.');line(canvas,170,'No network solution until input evidence is valid.',{x:320,'text-anchor':'middle',class:'minor'});return;}
+ const def=svg('defs',{},canvas);const arrow=svg('marker',{id:'head',markerWidth:8,markerHeight:8,refX:6,refY:3,orient:'auto',markerUnits:'strokeWidth'},def);svg('path',{d:'M0,0 L6,3 L0,6 Z',fill:'#0a6286'},arrow);
+ if(tanks.length>8){line(canvas,170,'More than eight tanks: use the result table and certificate.',{x:320,'text-anchor':'middle',class:'minor'});return;}
+ const pos={};
+ const four={A:[150,90],B:[490,90],C:[150,270],D:[490,270]};
+ if(tanks.length===4&&tanks.every(t=>four[t.tank]))for(const t of tanks)pos[t.tank]=four[t.tank];
+ else if(tanks.length===2){pos[tanks[0].tank]=[150,180];pos[tanks[1].tank]=[490,180];}
+ else tanks.forEach((t,i)=>{let a=2*Math.PI*i/tanks.length-Math.PI/2;pos[t.tank]=[320+205*Math.cos(a),180+120*Math.sin(a)]});
+ for(const e of edges){const [x1,y1]=pos[e.from],[x2,y2]=pos[e.to],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+ const startX=x1+ux*56,startY=y1+uy*45,endX=x2-ux*64,endY=y2-uy*50;
+ svg('line',{x1:startX,y1:startY,x2:endX,y2:endY,stroke:'#0a6286','stroke-width':3,'marker-end':'url(#head)'},canvas);
+ const label=`${e.id}: ${e.commonKg.join('–')} kg`;
+ line(canvas,(y1+y2)/2-12,label,{x:(x1+x2)/2,'text-anchor':'middle',class:'edge-label',stroke:'#f8fbfa','stroke-width':5,'paint-order':'stroke'});
+ }
+ for(const t of tanks){const[x,y]=pos[t.tank];const local=result.isolated?.find(s=>s.tank===t.tank);const g=svg('g',{transform:`translate(${x},${y})`},canvas);
+ svg('rect',{x:-56,y:-39,width:112,height:78,rx:14,fill:local?.locallyConsistent?'#dcf2e8':'#fae3e3',stroke:local?.locallyConsistent?'#11836c':'#aa303b','stroke-width':2},g);if(cut?.has(t.tank))svg('rect',{x:-61,y:-44,width:122,height:88,rx:17,fill:'none',stroke:'#0a6286','stroke-width':2,'stroke-dasharray':'5 4'},g);
+ line(g,-8,'Tank '+t.tank,{'text-anchor':'middle',class:'node-label'});line(g,13,'External '+(t.externalResidualKg[0]===t.externalResidualKg[1]?t.externalResidualKg[0]:t.externalResidualKg.join('…'))+' kg',{'text-anchor':'middle',class:'minor'});line(g,29,local?.locallyConsistent?'Local pass':'Local fail',{'text-anchor':'middle',class:'minor'});
+ }
+}
+function render(input) {
+ current=input;const r=reviewNetwork(input);latest=r;$('download').disabled=false;const options=$('sensitivity-transfer');options.replaceChildren();for(const t of r.transfers||[]){const o=el('option',t.id,options);o.value=t.id;}if((r.transfers||[]).some(t=>t.id==='DB'))options.value='DB';$('sensitivity-run').disabled=!(r.transfers||[]).length;set('sensitivity-output','Original review updated. Run a separate hypothetical diagnostic.');set('sensitivity-json','');set('result-json',JSON.stringify(r,null,2));clean('joint');clean('isolated');set('score','');set('isolated-lead','');$('status').dataset.type='hold';set('status-tag','Evidence review');
+ if(r.decision==='HOLD'){set('decision','HOLD');set('status-explanation','Incomplete or contradictory evidence. No numerical certificate issued.');el('p',r.reasons.join('; '),$('joint'));}
+ else if(r.decision==='TRANSFER_MEASUREMENTS_CONFLICT'){
+  $('status').dataset.type='impossible';set('decision','Meter conflict');set('status-explanation','Paired observations cannot describe one shared transfer.');for(const c of r.conflicts)el('p',c.transferId+': '+format(c.sendingKg)+' vs '+format(c.receivingKg),$('joint'));
+ }else{
+ const feasible=r.decision==='NETWORK_CONSISTENT_WITH_BOUNDS';$('status').dataset.type=feasible?'feasible':'impossible';
+ set('status-tag',feasible?'Joint feasible witness':'Joint cut certificate');set('decision',feasible?'Network is consistent with the bounds':'Network cannot jointly balance');
+ set('status-explanation',feasible?'One common quantity per transfer fits every tank simultaneously.':'No common quantity assignment satisfies all tank bounds.');
+ let count=r.isolated.filter(x=>x.locallyConsistent).length;set('isolated-lead',count+'/'+r.isolated.length+' local checks include zero. That does not establish joint feasibility.');
+ set('score',feasible?'Feasible':r.proof.deficitKg+' kg short');
+ for(const t of r.isolated){let row=el('tr',null,$('isolated'));el('td',t.tank,row);el('td',format(t.possibleResidualKg),row);let cell=el('td',t.locallyConsistent?'PASS':'FAIL',row);cell.className=t.locallyConsistent?'green':'red'}
+ if(feasible){for(const a of r.proof.values.filter(x=>x.id.startsWith('TRANSFER:')))el('p',a.id.slice(9)+': '+a.kg+' kg', $('joint'));if(!r.transfers.length)el('p','No internal transfers; all conservation bounds are feasible.',$('joint'));}
+ else{el('p','Required auxiliary flow: '+r.proof.requiredKg+' kg',$('joint'));el('p','Maximum through cut: '+r.proof.cutCapacityKg+' kg',$('joint'));el('p','Deficit: '+r.proof.deficitKg+' kg. A deficient cut proves infeasibility.',$('joint'));el('p','Reachable cut side: '+(r.proof.reachableVertices.join(', ')||'none'),$('joint'));}
+ }
+ graph(r);
+}
+function choose(){selected=Number($('preset').value);let x=structuredClone(fixtures[selected].input);$('source').value=JSON.stringify(x,null,2);$('slider-block').hidden=selected!==2;set('error','');$('capacity').value=3;set('capacity-value','0–6');render(x)}
+$('preset').addEventListener('change',choose);$('reset').addEventListener('click',choose);
+$('capacity').addEventListener('input',()=>{let x=structuredClone(fixtures[2].input);let amount=Number($('capacity').value);let tr=x.transfers.find(t=>t.id==='DB');for(let obs of [tr.send,tr.receive]){obs.amount=amount;obs.bound=0}set('capacity-value',String(amount));$('source').value=JSON.stringify(x,null,2);render(x)});
+$('sensitivity-run').addEventListener('click',()=>{try{const r=assessUpperBound(current,$('sensitivity-transfer').value,$('sensitivity-cap').value);set('sensitivity-json',JSON.stringify(r,null,2));if(r.decision==='MINIMUM_HYPOTHETICAL_WIDENING')set('sensitivity-output','Minimum hypothetical addition: '+r.minimumExtraKg+' kg; upper bound '+r.newUpperKg+' kg. A witness at this value and a deficient cut one kg below establish the minimum. Original observations unchanged.');else if(r.decision==='NO_FEASIBLE_WIDENING_WITHIN_LIMIT')set('sensitivity-output','No feasible assignment within the specified hypothetical limit. This does not establish impossibility for larger limits.');else if(r.decision==='ALREADY_CONSISTENT')set('sensitivity-output','Original network already consistent; no hypothetical widening needed.');else set('sensitivity-output',r.decision.replaceAll('_',' '));}catch(e){set('sensitivity-output','Unable to compute diagnostic: '+e.message);set('sensitivity-json','');}});
+$('calculate').addEventListener('click',()=>{set('error','');try{let raw=$('source').value;if(raw.length>1500000)throw Error('Example input too large');let x=JSON.parse(raw);render(x);$('slider-block').hidden=true}catch(e){latest=null;current=null;$('download').disabled=true;$('sensitivity-run').disabled=true;set('sensitivity-output','Correct the input before running a diagnostic.');set('sensitivity-json','');clean('joint');clean('isolated');clean('network');set('isolated-lead','');set('cut-legend','No eligible network diagram.');set('result-json','');set('score','');set('decision','Input could not be calculated');set('status-explanation','Correct the input before proceeding.');$('status').dataset.type='hold';set('error',e.message)}});
+$('download').addEventListener('click',()=>{if(!latest)return;const b=new Blob([JSON.stringify({input:current,result:latest,scope:'local synthetic demonstration; does not create new Knolo receipts'},null,2)],{type:'application/json'});const url=URL.createObjectURL(b),a=el('a',null,document.body);a.href=url;a.download='voyagebalance-local-result.json';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+const receiptNames=['identity','units','balance','evidence','transfer','network'];replay.retrieved.forEach((r,i)=>{const box=el('div',null,$('rules'));box.className='rule';el('h3',r.rule,box);el('p',r.ruleText,box);const p=el('p',null,box);p.className='meta';el('code',r.objectId,p);const a=el('a',' · receipt',p);a.href='../proof/'+receiptNames[i]+'.receipt.json';const b=el('a',' · verify output',p);b.href='../proof/'+receiptNames[i]+'.verify.json';});
+set('pin',replay.pin.sha256);set('root',replay.pin.stateRoot);choose();
+</script></body></html>

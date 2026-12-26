@@ -1,0 +1,23 @@
+{
+  "name": "voyage-balance-proof",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  },
+  "scripts": {
+    "test": "node --test scripts/network.test.mjs scripts/stress.test.mjs scripts/sensitivity.test.mjs scripts/rule-coverage.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "verify": "node scripts/verify-pack.mjs",
+    "audit": "node scripts/evidence-report.mjs",
+    "test:receipts": "node scripts/receipt-negative.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
+    "review": "node scripts/verify-pack.mjs",
+    "sensitivity": "node scripts/sensitivity-report.mjs"
+  },
+  "license": "Apache-2.0",
+  "description": "Joint bounded fuel-ledger reconciliation with verified Knolo rule retrieval and exact network conservation certificates"
+}
